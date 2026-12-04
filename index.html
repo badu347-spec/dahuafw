@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Dahua Downloads — Firmware, Manual &amp; Datasheet by Model</title>
+<meta name="description" content="Search any Dahua model and download its firmware, user manual and datasheet in one tap. No website digging." />
+<meta name="theme-color" content="#0b1220" />
+<meta property="og:title" content="Dahua Downloads — Firmware, Manual &amp; Datasheet" />
+<meta property="og:description" content="Type your Dahua model, tap download. Firmware, manual, datasheet." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e60012'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ED%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --ink:#101828;
+    --ink-2:#5a6472;
+    --ink-3:#8b95a5;
+    --line:#e6e9ef;
+    --brand:#e60012;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 8px 24px -12px rgba(16,24,40,.16);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px; line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit}
+
+  /* ---------- header ---------- */
+  .hero{
+    background:linear-gradient(170deg,#0b1220 0%,#172033 55%,#1d2a44 100%);
+    color:#fff;
+    padding:calc(18px + env(safe-area-inset-top)) 18px 26px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-70px;top:-80px;width:230px;height:230px;border-radius:50%;
+    background:radial-gradient(circle,rgba(230,0,18,.55),rgba(230,0,18,0) 68%);
+  }
+  .wrap{max-width:720px;margin:0 auto;position:relative;z-index:1}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:.2px;font-size:14px;opacity:.92}
+  .brand .dot{width:22px;height:22px;border-radius:7px;background:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:800}
+  h1{font-size:clamp(21px,5.6vw,27px);line-height:1.22;margin:14px 0 6px;letter-spacing:-.4px}
+  h1 span{color:#ff5a67}
+  .sub{margin:0;font-size:14.5px;color:#b7c1d4;max-width:46ch}
+
+  /* ---------- search ---------- */
+  .searchbar{margin-top:18px;position:relative}
+  .searchbar svg.ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:19px;height:19px;color:var(--ink-3);pointer-events:none}
+  #q{
+    width:100%;height:56px;border-radius:14px;border:1px solid rgba(255,255,255,.16);
+    background:#fff;color:var(--ink);font-size:16.5px;padding:0 52px 0 44px;
+    outline:none;transition:box-shadow .15s,border-color .15s;
+    box-shadow:0 10px 30px -12px rgba(0,0,0,.5);
+  }
+  #q::placeholder{color:#9aa4b2}
+  #q:focus{border-color:#ffd0d4;box-shadow:0 0 0 4px rgba(230,0,18,.18)}
+  .clearbtn{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    width:38px;height:38px;border-radius:10px;border:0;background:transparent;color:var(--ink-3);
+    display:none;place-items:center;cursor:pointer;
+  }
+  .clearbtn.show{display:grid}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);color:#dbe3f0;
+    font-size:12.5px;padding:7px 12px;border-radius:999px;cursor:pointer;transition:.15s;
+  }
+  .chip:active{background:rgba(255,255,255,.18)}
+
+  /* ---------- body ---------- */
+  main{padding:16px 18px 40px}
+  .stack{display:flex;flex-direction:column;gap:12px}
+  .state{padding:44px 16px;text-align:center;color:var(--ink-3);font-size:14.5px}
+
+  /* results */
+  .result{
+    display:flex;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:12px;box-shadow:var(--shadow);cursor:pointer;
+    transition:transform .12s,border-color .12s;
+  }
+  .result:active{transform:scale(.995);border-color:#cfd6e2}
+  .thumb{
+    width:66px;height:66px;flex:0 0 66px;border-radius:11px;background:#f2f4f8;
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .thumb img{width:100%;height:100%;object-fit:contain}
+  .r-body{min-width:0;flex:1}
+  .r-model{font-size:16px;font-weight:700;letter-spacing:-.2px;word-break:break-word}
+  .r-title{font-size:13px;color:var(--ink-2);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .r-flag{display:inline-block;margin-top:6px;font-size:11px;font-weight:600;color:#946200;background:#fff5e0;border-radius:6px;padding:2px 7px}
+  .r-go{color:var(--ink-3);flex:0 0 auto}
+
+  /* product header */
+  .phead{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+  .phead-top{display:flex;gap:14px;align-items:flex-start}
+  .phead .thumb{width:78px;height:78px;flex:0 0 78px}
+  .p-model{font-size:19px;font-weight:800;letter-spacing:-.3px;word-break:break-word}
+  .p-title{font-size:13.5px;color:var(--ink-2);margin-top:3px}
+  .official{
+    display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:600;
+    color:var(--ink-2);background:#f4f6fa;border-radius:8px;padding:6px 10px;
+  }
+  .official a{color:#0b5fd0;text-decoration:underline;text-underline-offset:2px}
+  .shareRow{margin-top:9px}
+  .shareBtn{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;
+    color:var(--ink);font-size:12.5px;font-weight:700;border-radius:9px;padding:8px 12px;cursor:pointer;
+  }
+  .shareBtn:active{background:#f2f4f8}
+  .shareBtn.done{color:var(--ok);border-color:#bfe3cd;background:var(--ok-soft)}
+
+  /* group */
+  .group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .ghead{display:flex;align-items:center;gap:9px;padding:13px 15px;border-bottom:1px solid var(--line);background:#fbfcfd;width:100%;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit}
+  .ghead[disabled]{opacity:1}
+  .ghead.toggle{cursor:pointer}
+  .ghead.toggle:active{background:#f4f6fa}
+  .gshow{margin-left:auto;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:7px;padding:3px 9px}
+  .gshow + .gcount{margin-left:8px}
+  .ghead .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px}
+  .gname{font-size:14px;font-weight:700;letter-spacing:.1px}
+  .gcount{margin-left:auto;font-size:12px;color:var(--ink-3);font-weight:600}
+
+  .file{
+    display:flex;align-items:flex-start;gap:11px;padding:13px 15px;border-top:1px solid #f0f2f6;
+    transition:background .12s;
+  }
+  .file:first-of-type{border-top:0}
+  .file:active{background:#f8fafc}
+  .f-ic{
+    flex:0 0 36px;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;
+    font-size:9.5px;font-weight:800;letter-spacing:.3px;color:#fff;margin-top:2px;
+  }
+  .f-ic.pdf{background:#d92d20}
+  .f-ic.zip,.f-ic.rar,.f-ic.bin{background:#1d4ed8}
+  .f-ic.doc,.f-ic.docx{background:#175cd3}
+  .f-ic.img,.f-ic.png,.f-ic.jpg{background:#6941c6}
+  .f-ic.default{background:#667085}
+  .f-body{flex:1;min-width:0}
+  .f-name{
+    font-size:13.5px;font-weight:600;line-height:1.38;word-break:break-all;
+    font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .f-meta{font-size:11.5px;color:var(--ink-3);margin-top:5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .f-meta .date{font-variant-numeric:tabular-nums}
+  .f-meta .pill{background:#f0f2f7;color:#5a6472;border-radius:5px;padding:1px 6px;font-weight:600}
+  .f-dl{
+    flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;
+    border-radius:11px;background:var(--brand);color:#fff;margin-top:0;
+  }
+  .f-dl svg{width:16px;height:16px}
+  .f-dl:active{filter:brightness(.92)}
+  .warn{
+    font-size:11.5px;color:#946200;background:#fffaeb;border:1px solid #fdecc8;border-radius:9px;
+    padding:8px 11px;margin:4px 15px 14px;display:flex;gap:7px;line-height:1.45;
+  }
+  .warn b{font-weight:700}
+  .warn .wi{
+    flex:0 0 16px;width:16px;height:16px;border-radius:50%;background:#f79009;color:#fff;
+    font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+  }
+  .ghead .ic svg{display:block}
+
+  .empty{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 20px;text-align:center;box-shadow:var(--shadow);
+  }
+  .empty h3{margin:0 0 6px;font-size:16px}
+  .empty p{margin:0;color:var(--ink-2);font-size:13.5px}
+
+  .back{
+    display:inline-flex;align-items:center;gap:7px;background:transparent;border:0;color:var(--ink-2);
+    font-size:14px;font-weight:600;padding:6px 2px;margin-bottom:4px;cursor:pointer;
+  }
+  footer{max-width:720px;margin:0 auto;padding:0 18px 34px;color:var(--ink-3);font-size:11.5px;line-height:1.6;text-align:center}
+
+  .skeleton{height:92px;border-radius:var(--radius);background:linear-gradient(90deg,#eef1f5 25%,#f7f9fc 37%,#eef1f5 63%);background-size:400% 100%;animation:sh 1.3s ease infinite}
+  @keyframes sh{0%{background-position:100% 50%}100%{background-position:0 50%}}
+
+  @media (min-width:640px){
+    .hero{padding-top:34px}
+    #q{height:60px;font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="dot">D</span> Dahua Download Center</div>
+    <h1>Firmware, manuals &amp; datasheets — <span>in two taps.</span></h1>
+    <p class="sub">Type the model number exactly as it is on the label. We pull the latest files from Dahua's official page.</p>
+
+    <div class="searchbar">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="characters" spellcheck="false"
+             placeholder="e.g. NVR5216-EI" aria-label="Dahua model number" />
+      <button class="clearbtn" id="clear" aria-label="Clear">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="chips" id="chips">
+      <button class="chip" data-m="NVR5216-EI">NVR5216-EI</button>
+      <button class="chip" data-m="IPC-HDW3853H-ZS-IL">IPC-HDW3853H-ZS-IL</button>
+      <button class="chip" data-m="DH-IPC-HFW">DH-IPC-HFW</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap stack" id="app">
+    <div class="state">Enter a model number to see its downloads.</div>
+  </div>
+</main>
+
+<footer class="wrap" id="foot">
+  Files are served directly from Dahua's official servers. This is an independent helper page and is not an official Dahua website.
+</footer>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const app = $('#app');
+  const input = $('#q');
+  const clearBtn = $('#clear');
+  const chips = $('#chips');
+
+  const state = { view: 'idle', results: [], product: null, query: '' };
+  let debounce, reqId = 0;
+
+  const esc = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  const fmtDate = (d) => {
+    if(!d) return '';
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
+    if(!m) return d;
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return `${+m[3]} ${months[+m[2]-1]} ${m[1]}`;
+  };
+
+  const dlIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>`;
+  const chev = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>`;
+  const backArrow = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>`;
+
+  const SVG_DOWN = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+  const SVG_DOC = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>`;
+  const SVG_BOOK = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h7M8 11h7"/></svg>`;
+  const SVG_BOX = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 7l3-3h12l3 3"/></svg>`;
+
+  const GROUP_STYLE = {
+    firmware:  { ic: SVG_DOWN, bg: '#fdecee', fg: '#e60012' },
+    datasheet: { ic: SVG_DOC, bg: '#e9f2ff', fg: '#1552c9' },
+    manual:    { ic: SVG_BOOK, bg: '#eaf7ef', fg: '#067647' },
+    other:     { ic: SVG_BOX, bg: '#f2f0ff', fg: '#5b3fd1' }
+  };
+
+  function renderResults() {
+    if (!state.results.length) {
+      app.innerHTML = `
+        <div class="empty">
+          <h3>No match found</h3>
+          <p>Dahua's own search returns nothing for <b>${esc(state.query)}</b>.<br>Check the model on the product label — including the suffix, e.g. <b>-AS-S2</b>.</p>
+        </div>`;
+      return;
+    }
+    app.innerHTML = state.results.map((r, i) => `
+      <div class="result" data-i="${i}" role="button" tabindex="0">
+        <div class="thumb">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</div>
+        <div class="r-body">
+          <div class="r-model">${esc(r.model)}</div>
+          <div class="r-title">${esc(r.title)}</div>
+          ${r.discontinued ? '<span class="r-flag">Discontinued</span>' : ''}
+        </div>
+        <div class="r-go">${chev}</div>
+      </div>`).join('');
+  }
+
+  function renderProduct() {
+    const p = state.product;
+    const groups = p.groups || [];
+
+    const head = `
+      <button class="back" id="back">${backArrow} All results</button>
+      <div class="phead">
+        <div class="phead-top">
+          <div class="thumb">${p.image ? `<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : ''}</div>
+          <div style="min-width:0">
+            <div class="p-model">${esc(p.model)}</div>
+            <div class="p-title">${esc(p.title)}</div>
+            <div class="official">Official page:
+              <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">dahuasecurity.com</a>
+            </div>
+            <div class="shareRow">
+              <button class="shareBtn" id="shareBtn" data-model="${esc(p.model)}">Share this page</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+
+    if (!groups.length) {
+      app.innerHTML = head + `
+        <div class="empty">
+          <h3>No files published</h3>
+          <p>Dahua has not published downloads for this model yet. Open the official page above to check for updates.</p>
+        </div>`;
+      bindBack();
+      return;
+    }
+
+    const blocks = groups.map((g) => {
+      const st = GROUP_STYLE[g.id] || GROUP_STYLE.other;
+      const files = g.files.map((f) => {
+        const ext = (f.kind || '').toLowerCase();
+        const cls = ['pdf','zip','rar','bin','doc','docx','img','png','jpg'].includes(ext) ? ext : 'default';
+        return `
+          <a class="file" href="${esc(f.url)}" target="_blank" rel="noopener" download>
+            <div class="f-ic ${cls}">${esc(f.kind)}</div>
+            <div class="f-body">
+              <div class="f-name">${esc(f.name)}</div>
+              <div class="f-meta">
+                ${f.date ? `<span class="date">${fmtDate(f.date)}</span>` : ''}
+                ${f.tag && f.tag !== 'File' ? `<span class="pill">${esc(f.tag)}</span>` : ''}
+              </div>
+            </div>
+            <span class="f-dl">${dlIcon}</span>
+          </a>`;
+      }).join('');
+
+      const warn = g.id === 'firmware'
+        ? '<div class="warn"><span class="wi">!</span><span><b>Large file.</b> Firmware zips are often 200–500\u00A0MB. Use Wi-Fi, and never switch the device off during the upgrade.</span></div>'
+        : '';
+
+      const hidden = g.collapsed && g.files.length > 2;
+      return `
+        <section class="group" data-collapsed="${hidden ? '1' : '0'}">
+          <button class="ghead ${hidden ? 'toggle' : ''}" ${hidden ? 'data-toggle="1"' : 'disabled'} style="${hidden ? '' : 'cursor:default'}">
+            <span class="ic" style="background:${st.bg};color:${st.fg}">${st.ic}</span>
+            <span class="gname">${esc(g.label)}</span>
+            ${hidden ? `<span class="gshow" data-n="${g.files.length}">Show ${g.files.length}</span>` : ''}
+            <span class="gcount">${g.files.length}</span>
+          </button>
+          <div class="gfiles" ${hidden ? 'style="display:none"' : ''}>
+            ${files}
+            ${warn}
+          </div>
+        </section>`;
+    }).join('');
+
+    app.innerHTML = head + blocks;
+    bindBack();
+  }
+
+  function bindBack() {
+    const b = $('#back');
+    if (!b) return;
+    b.onclick = () => {
+      history.replaceState(null, '', '/');
+      state.view = 'results';
+      if (state.results.length) renderResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  }
+
+  function showSkeleton(n = 4) {
+    app.innerHTML = Array.from({ length: n }, () => '<div class="skeleton"></div>').join('');
+  }
+
+  async function doSearch(q) {
+    const my = ++reqId;
+    state.query = q;
+    state.view = 'searching';
+    showSkeleton(4);
+    try {
+      const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+      const data = await r.json();
+      if (my !== reqId) return;
+      state.results = data.results || [];
+      state.view = 'results';
+      renderResults();
+      const exact = state.results.filter(x => x.model.toLowerCase() === q.toLowerCase());
+      if (state.results.length === 1 || exact.length === 1) openProduct(exact[0] || state.results[0], false);
+    } catch (e) {
+      if (my !== reqId) return;
+      app.innerHTML = '<div class="empty"><h3>Connection problem</h3><p>Could not reach the server. Please try again.</p></div>';
+    }
+  }
+
+  async function openProduct(r, push = true) {
+    state.view = 'product';
+    showSkeleton(3);
+    if (push) history.pushState({ m: r.model }, '', '/m/' + encodeURIComponent(r.model));
+    try {
+      let path = r.url;
+      try { path = new URL(r.url).pathname; } catch {}
+      const resp = await fetch(`/api/product?path=${encodeURIComponent(path)}&model=${encodeURIComponent(r.model)}`);
+      const data = await resp.json();
+      if (data.error) throw new Error(data.error);
+      state.product = { ...data, image: data.image || r.image, sourceUrl: data.sourceUrl || r.url };
+      renderProduct();
+      window.scrollTo(0, 0);
+    } catch (e) {
+      app.innerHTML = `<div class="empty"><h3>Could not load files</h3><p>${esc(e.message || 'Please try again.')}</p></div>`;
+      bindBack();
+    }
+  }
+
+  async function openByModel(model) {
+    const my = ++reqId;
+    state.query = model;
+    showSkeleton(3);
+    try {
+      const r = await fetch(`/api/search?q=${encodeURIComponent(model)}`);
+      const data = await r.json();
+      if (my !== reqId) return;
+      state.results = data.results || [];
+      if (!state.results.length) { state.view = 'results'; renderResults(); return; }
+      const exact = state.results.find(x => x.model.toLowerCase() === model.toLowerCase());
+      openProduct(exact || state.results[0], false);
+    } catch {
+      app.innerHTML = '<div class="empty"><h3>Connection problem</h3><p>Please try again.</p></div>';
+    }
+  }
+
+  function resetIdle() {
+    state.view = 'idle';
+    app.innerHTML = '<div class="state">Enter a model number to see its downloads.</div>';
+    input.value = '';
+    clearBtn.classList.remove('show');
+    chips.style.display = 'flex';
+  }
+
+  function route() {
+    const m = location.pathname.match(/^\/m\/(.+)$/);
+    if (m) {
+      const model = decodeURIComponent(m[1]);
+      input.value = model;
+      clearBtn.classList.add('show');
+      chips.style.display = 'none';
+      openByModel(model);
+      return;
+    }
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+      input.value = q;
+      clearBtn.classList.add('show');
+      chips.style.display = 'none';
+      doSearch(q);
+      return;
+    }
+    resetIdle();
+  }
+
+  app.addEventListener('click', async (e) => {
+    const sh = e.target.closest('#shareBtn');
+    if (sh) {
+      const model = sh.dataset.model;
+      const url = location.origin + '/m/' + encodeURIComponent(model);
+      const title = model + ' — Dahua firmware, manual & datasheet';
+      try {
+        if (navigator.share) {
+          await navigator.share({ title, text: title, url });
+        } else {
+          await navigator.clipboard.writeText(url);
+        }
+        sh.classList.add('done');
+        sh.textContent = navigator.share ? 'Shared' : 'Link copied';
+        setTimeout(() => {
+          sh.classList.remove('done');
+          sh.textContent = 'Share this page';
+        }, 2200);
+      } catch (err) { /* user dismissed the share sheet */ }
+      return;
+    }
+
+    const card = e.target.closest('.result');
+    if (card) { openProduct(state.results[+card.dataset.i]); return; }
+
+    const tog = e.target.closest('.ghead[data-toggle]');
+    if (tog) {
+      const box = tog.nextElementSibling;
+      const open = box.style.display !== 'none';
+      box.style.display = open ? 'none' : 'block';
+      const lbl = tog.querySelector('.gshow');
+      if (lbl) lbl.textContent = open ? 'Show ' + lbl.dataset.n : 'Hide';
+      return;
+    }
+  });
+  app.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const card = e.target.closest('.result');
+    if (card) openProduct(state.results[+card.dataset.i]);
+  });
+
+  input.addEventListener('input', () => {
+    const v = input.value.trim();
+    clearBtn.classList.toggle('show', v.length > 0);
+    chips.style.display = v ? 'none' : 'flex';
+    clearTimeout(debounce);
+    if (v.length < 3) return;
+    debounce = setTimeout(() => {
+      history.replaceState(null, '', '/?q=' + encodeURIComponent(v));
+      doSearch(v);
+    }, 450);
+  });
+
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      clearTimeout(debounce);
+      const v = input.value.trim();
+      if (v.length >= 2) { input.blur(); doSearch(v); }
+    }
+  });
+
+  clearBtn.onclick = () => {
+    history.replaceState(null, '', '/');
+    resetIdle();
+    input.focus();
+  };
+
+  chips.addEventListener('click', (e) => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    const m = b.dataset.m;
+    input.value = m;
+    clearBtn.classList.add('show');
+    chips.style.display = 'none';
+    history.replaceState(null, '', '/?q=' + encodeURIComponent(m));
+    doSearch(m);
+  });
+
+  window.addEventListener('popstate', route);
+
+  route();
+})();
+</script>
+</body>
+</html>
