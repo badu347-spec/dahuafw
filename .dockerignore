@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+docs
+*.png
+shot-*.png
+test.mjs
+*.mjs
+urls.txt
+prod.json
+p1.html
+check.txt
+*.log
+README.md
