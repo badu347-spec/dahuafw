@@ -1,6 +1,6 @@
-# fly.toml — Dahua download portal
+# fly.toml ??? Dahua download portal
 # App name must match the app you created on fly.io.
-app = "dahuatechnicalengineer"
+app = "dahuafw"
 primary_region = "sin"
 kill_signal = "SIGINT"
 kill_timeout = "5s"
@@ -38,3 +38,5 @@ kill_timeout = "5s"
 [[vm]]
   size = "shared-cpu-1x"
   memory = "512mb"
+
+
