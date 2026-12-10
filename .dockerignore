@@ -13,3 +13,7 @@ p1.html
 check.txt
 *.log
 README.md
+
+data/
+.env
+.env.*

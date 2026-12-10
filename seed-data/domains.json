@@ -1,0 +1,20 @@
+{
+  "_comment": "Manual model→domain mappings used when www.dahuasecurity.com search finds nothing. Keys are lowercase model/series fragments (longest match wins). domain: transmission | display | software | consumer",
+  "mappings": {
+    "s3006-4et":      { "domain": "transmission", "model": "PFS3006-4ET-36", "url": "https://transmission.dahuasecurity.com/en/product-list/business/switches/poeswitchforsecurity/pfs3006-4et-36" },
+    "s3006-4et-36":   { "domain": "transmission", "model": "PFS3006-4ET-36", "url": "https://transmission.dahuasecurity.com/en/product-list/business/switches/poeswitchforsecurity/pfs3006-4et-36" },
+    "s3006-4et-60":   { "domain": "transmission", "model": "PFS3006-4ET-60", "url": "https://transmission.dahuasecurity.com/en/product-list/business/switches/poeswitchforsecurity/pfs3006-4et-60" },
+    "ls550ucm":       { "domain": "display", "model": "LS550UCM-BF", "url": "https://display.dahuasecurity.com/business/en/products/productdetail?product_id=101737" },
+    "nc14&15-e":      { "domain": "display-consumer", "model": "DHI-NC14&15-E Series", "url": "https://display.dahuasecurity.com/consumer/en/products/productDetail?product_id=156132" },
+    "nc14&16-p":      { "domain": "display-consumer", "model": "DHI-NC14&16-P Series", "url": "https://display.dahuasecurity.com/consumer/en/products/productDetail?product_id=156263" },
+    "nc14":           { "domain": "display-consumer", "model": "DHI-NC14 Series", "url": "https://display.dahuasecurity.com/consumer/en/products/productDetail?product_id=156132" },
+    "dss":            { "domain": "software", "model": "DSS Software", "url": "https://software.dahuasecurity.com/en" },
+    "dss pro":        { "domain": "software", "model": "DSS Pro Software", "url": "https://software.dahuasecurity.com/en" }
+  },
+  "siteSearch": {
+    "transmission": "https://transmission.dahuasecurity.com/en/search?keyword=",
+    "display": "https://display.dahuasecurity.com/business/en/search?keyword=",
+    "display-consumer": "https://display.dahuasecurity.com/consumer/en/search?keyword=",
+    "software": "https://software.dahuasecurity.com/en"
+  }
+}

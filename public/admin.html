@@ -1,0 +1,108 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Portal Admin â€” Dahua Downloads</title>
+<style>
+:root{--ink:#101828;--ink2:#5a6472;--line:#e6e9ef;--red:#e60012}
+*{box-sizing:border-box;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
+body{margin:0;background:#f5f6f8;color:var(--ink)}
+.wrap{max-width:860px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+h2{margin:0 0 12px;font-size:18px}
+label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 4px}
+input,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit}
+textarea{min-height:220px;font-family:ui-monospace,monospace;font-size:12px}
+button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer}
+button.sec{background:#fff;color:var(--red);border:1px solid var(--red)}
+.msg{font-size:13px;color:#067647;margin-top:8px}
+.err{font-size:13px;color:var(--red);margin-top:8px}
+.stat{display:inline-block;background:#f5f6f8;border-radius:10px;padding:8px 14px;margin:4px;font-size:13px}
+.flag{font-size:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card" id="login">
+    <h2>ðŸ” Admin</h2>
+    <label>Admin key</label>
+    <input id="key" type="password" placeholder="Enter admin password">
+    <button onclick="load()">Login</button>
+    <div class="err" id="lerr"></div>
+  </div>
+
+  <div id="panel" style="display:none">
+    <div class="card">
+      <h2>ðŸ· Site branding</h2>
+      <label>Page title (browser tab + SEO)</label>
+      <input id="c_title">
+      <label>Logo image URL (leave empty for the "D" badge)</label>
+      <input id="c_logo">
+      <label>Hero subtitle text</label>
+      <input id="c_sub">
+      <button onclick="saveConfig()">Save Branding</button>
+      <div class="msg" id="cmsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>ðŸŒ Cross-domain model mappings</h2>
+      <p style="font-size:12px;color:var(--ink2)">When www.dahuasecurity.com finds nothing, these map a model fragment â†’ transmission / display / software product page. Keys are lowercase fragments; longest match wins.</p>
+      <textarea id="maps" spellcheck="false"></textarea>
+      <button onclick="saveMaps()">Save Mappings</button>
+      <button class="sec" onclick="loadMaps()">Reload from server</button>
+      <div class="msg" id="mmsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>ðŸ“Š Stats</h2>
+      <div id="stats"></div>
+    </div>
+  </div>
+</div>
+<script>
+let KEY='';
+const $=s=>document.querySelector(s);
+async function load(){
+  KEY = $('#key').value.trim();
+  try{
+    const c = await (await fetch('/api/site-config')).json();
+    // verify key by trying a POST â€” use stats fetch as sanity
+    $('#login').style.display='none'; $('#panel').style.display='block';
+    $('#c_title').value=c.title||''; $('#c_logo').value=c.logo||''; $('#c_sub').value=c.subtitle||'';
+    loadMaps(); loadStats();
+  }catch(e){ $('#lerr').textContent='Login failed'; }
+}
+async function loadMaps(){
+  const m = await (await fetch('/api/mappings')).json();
+  $('#maps').value = JSON.stringify(m.mappings||{}, null, 2);
+}
+async function saveMaps(){
+  try{
+    const mappings = JSON.parse($('#maps').value);
+    const siteSearch = await (await fetch('/api/mappings')).json().then(j=>j.siteSearch||{});
+    const r = await fetch('/api/mappings',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':KEY},body:JSON.stringify({mappings,siteSearch})});
+    if(!r.ok) throw 0;
+    $('#mmsg').textContent='âœ… Saved';
+  }catch(e){ $('#mmsg').textContent='âŒ Invalid JSON or wrong key'; }
+}
+async function saveConfig(){
+  const r = await fetch('/api/site-config',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':KEY},body:JSON.stringify({
+    title:$('#c_title').value, logo:$('#c_logo').value, subtitle:$('#c_sub').value })});
+  $('#cmsg').textContent = r.ok ? 'âœ… Saved â€” refresh the portal page' : 'âŒ Failed';
+}
+async function loadStats(){
+  const s = await (await fetch('/api/stats')).json();
+  const flag = cc => String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65));
+  const countries = Object.entries(s.visits.countries||{}).sort((a,b)=>b[1]-a[1])
+    .map(([c,n])=>`<span class="stat"><span class="flag">${flag(c)}</span> ${c}: <b>${n}</b></span>`).join('') || '<span class="stat">No visits yet</span>';
+  const top = Object.entries(s.downloads.byModel||{}).sort((a,b)=>b[1]-a[1]).slice(0,10)
+    .map(([m,n])=>`<span class="stat">${m}: <b>${n}</b></span>`).join('') || '<span class="stat">No downloads yet</span>';
+  $('#stats').innerHTML = `<p><b>Total visits:</b> ${s.visits.total}</p><div>${countries}</div>
+    <p style="margin-top:14px"><b>Total downloads:</b> ${s.downloads.total}</p><div>${top}</div>`;
+}
+</script>
+</body>
+</html>
+

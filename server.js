@@ -1,5 +1,5 @@
-/**
- * Dahua download portal — backend.
+﻿/**
+ * Dahua download portal â€” backend.
  *
  * Why a server at all?
  *   dahuasecurity.com sends no CORS headers, so a browser page can never read its
@@ -30,6 +30,14 @@ app.set('trust proxy', 1);
 app.use(compression());
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
 
+// CORS: allow the Dahua store (and any partner site) to call /api/search & /api/product
+app.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  next();
+});
+
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   next();
@@ -59,12 +67,25 @@ const stripTags = (s = '') => decode(s.replace(/<[^>]*>/g, ' ').replace(/\s+/g, 
 
 /** Fetch a dahua page with a timeout; returns html string. */
 async function fetchHtml(url, timeoutMs = 20000) {
+  const allowedHosts = [
+    'www.dahuasecurity.com',
+    'dahuasecurity.com',
+    'transmission.dahuasecurity.com',
+    'display.dahuasecurity.com',
+    'software.dahuasecurity.com',
+    'materialfile.dahuasecurity.com',
+    'ipwho.is'
+  ];
+  const target = new URL(url);
+  if (target.protocol !== 'https:' || target.username || target.password || target.port || !allowedHosts.includes(target.hostname)) {
+    throw new Error('Unauthorized external URL');
+  }
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const r = await fetch(url, {
       signal: ctrl.signal,
-      redirect: 'follow',
+      redirect: 'error',
       headers: {
         'User-Agent': UA,
         Accept: 'text/html,application/xhtml+xml',
@@ -106,7 +127,7 @@ function cacheSet(key, value) {
 
 const hits = new Map();
 function rateLimit(req, res, next) {
-  const ip = req.ip || 'x';
+  const ip = clientIp(req) || 'x';
   const now = Date.now();
   const rec = hits.get(ip) || { n: 0, t: now };
   if (now - rec.t > 60000) {
@@ -128,7 +149,7 @@ function parseSearchResults(html) {
   const listStart = html.indexOf('id="searchProducts"');
   if (listStart === -1) return results;
 
-  // Each result is <li><a href="/products/..."> … </a></li>
+  // Each result is <li><a href="/products/..."> â€¦ </a></li>
   const chunk = html.slice(listStart);
   const re = /<li>\s*<a href="([^"]+)"[^>]*>([\s\S]*?)<\/a>\s*<\/li>/g;
   let m;
@@ -183,7 +204,7 @@ async function searchModels(query) {
  *   data-pane="1-1"  Marketing Documents / Marketing Materials
  *
  * Each file is <a class="download-item" href="https://materialfile...">
- *   with the date in .date and the tag in .file-tag (#Datasheet, #Firmware …)
+ *   with the date in .date and the tag in .file-tag (#Datasheet, #Firmware â€¦)
  * ------------------------------------------------------------------ */
 
 function parseDownloads(html) {
@@ -371,9 +392,93 @@ function withSizeHint(f) {
     kind: f.kind,
     date: f.date,
     tag: f.tag,
-    // Firmware packages from Dahua are typically 100–600 MB; warn the user.
+    // Firmware packages from Dahua are typically 100â€“600 MB; warn the user.
     large: isFw,
   };
+}
+
+/* ------------------------------------------------------------------ *
+ * Data files: site config, domain mappings, visit/download stats
+ * ------------------------------------------------------------------ */
+
+const DATA = process.env.NODE_ENV === 'production' ? '/data' : path.join(__dirname, 'data');
+
+// Initialize persistent storage on first startup.
+if (process.env.NODE_ENV === 'production') {
+  fs.mkdirSync(DATA, { recursive: true });
+  for (const file of ['domains.json', 'site.json']) {
+    const dest = path.join(DATA, file);
+    const seed = path.join(__dirname, 'seed-data', file);
+    if (!fs.existsSync(dest) && fs.existsSync(seed)) {
+      fs.copyFileSync(seed, dest);
+      console.log('[data] Initialized', file);
+    }
+  }
+}
+function readJson(file, fallback) {
+  try { return JSON.parse(fs.readFileSync(path.join(DATA, file), 'utf8').replace(/^\uFEFF/, '')); }
+  catch { return fallback; }
+}
+function writeJson(file, obj) {
+  try { fs.mkdirSync(DATA, { recursive: true }); fs.writeFileSync(path.join(DATA, file), JSON.stringify(obj, null, 2)); return true; }
+  catch (e) { console.error('[data]', file, e.message); return false; }
+}
+const siteConfig = () => readJson('site.json', { title: 'Dahua Downloads', logo: '', subtitle: '' });
+const mappings   = () => readJson('domains.json', { mappings: {}, siteSearch: {} });
+const stats      = () => readJson('stats.json', { visits: { total: 0, countries: {} }, downloads: { total: 0, byModel: {} } });
+
+/** Longest-key match of query against mapping keys. */
+function findMapping(query) {
+  const m = mappings().mappings || {};
+  const q = String(query).toLowerCase().replace(/\s+/g, ' ').trim();
+  const keys = Object.keys(m).filter(k => q.includes(k)).sort((a, b) => b.length - a.length);
+  return keys.length ? { key: keys[0], ...m[keys[0]] } : null;
+}
+
+const GEO_CACHE = new Map();
+const MENA = ['PK','SA','AE','QA','KW','BH','OM','JO','LB','IQ','IR','EG','TR','YE','SY','LY','DZ','MA','TN','SD','PS','IN','BD','LK','AF'];
+async function countryOf(ip) {
+  if (!ip || GEO_CACHE.has(ip)) return GEO_CACHE.get(ip) || 'XX';
+  try {
+    const r = await fetchHtml(`https://ipwho.is/${ip}`, 6000);
+    const j = JSON.parse(r);
+    const c = (j && j.country_code) ? j.country_code.toUpperCase() : 'XX';
+    GEO_CACHE.set(ip, c);
+    if (GEO_CACHE.size > 5000) GEO_CACHE.clear();
+    return c;
+  } catch { return 'XX'; }
+}
+function clientIp(req) {
+  const xf = process.env.FLY_APP_NAME ? req.headers['fly-client-ip'] : req.ip;
+  return (xf ? String(xf).split(',')[0].trim() : req.socket.remoteAddress) || '';
+}
+
+/** Files (or at least a link) for external-domain products. */
+async function getExternalDownloads(mapping) {
+  const key = 'x:' + mapping.url;
+  const cached = cacheGet(key);
+  if (cached) return cached;
+  // Try to parse an SSR/download block if the page happens to contain one.
+  let files = [];
+  try {
+    const html = await fetchHtml(mapping.url, 20000);
+    files = parseDownloads(html).map(f => ({
+      name: f.desc || f.name, url: cleanUrl(f.href), tag: f.tag, date: f.date,
+      large: /zip|rar|bin/.test(f.href.split('.').pop() || ''),
+    }));
+  } catch { /* SPA shell â€” fine, we link out */ }
+  const data = {
+    model: mapping.model,
+    title: `${mapping.model} (${mapping.domain} product)`,
+    image: '',
+    url: mapping.url,
+    external: true,
+    domain: mapping.domain,
+    groups: files.length ? [{ id: 'docs', label: 'Documents & files', files, collapsed: false }] : [],
+    all: files,
+  };
+  cacheSet(key, data);
+  return data;
 }
 
 /* ------------------------------------------------------------------ *
@@ -381,7 +486,7 @@ function withSizeHint(f) {
  * ------------------------------------------------------------------ */
 
 /* Bump on every deploy so we can confirm which build is actually live. */
-const BUILD = 'v3-2026-12-04';
+const BUILD = 'v4-2026-12-10';
 
 app.get('/api/health', (req, res) => {
   const idx = path.join(__dirname, 'public', 'index.html');
@@ -400,9 +505,26 @@ app.get('/api/search', rateLimit, async (req, res) => {
   if (q.length > 64) return res.status(400).json({ error: 'Search term too long' });
 
   try {
-    const results = await searchModels(q);
+    let results = await searchModels(q);
+    // Fallback: manual cross-domain mapping (transmission / display / software)
+    let via = 'www';
+    if (!results.length) {
+      const mp = findMapping(q);
+      if (mp) {
+        results = [{
+          model: mp.model,
+          title: `${mp.model} â€” ${mp.domain} product (other Dahua domain)`,
+          image: '',
+          url: mp.url,
+          external: true,
+          domain: mp.domain,
+          discontinued: false,
+        }];
+        via = mp.domain;
+      }
+    }
     res.setHeader('Cache-Control', 'public, max-age=300');
-    res.json({ query: q, count: results.length, results });
+    res.json({ query: q, count: results.length, results, via });
   } catch (err) {
     console.error('[search]', q, err.message);
     res.status(502).json({ error: 'Could not reach Dahua right now. Please try again.' });
@@ -419,7 +541,20 @@ app.get('/api/product', rateLimit, async (req, res) => {
   } catch {
     return res.status(400).json({ error: 'Bad product path' });
   }
-  if (target.hostname !== 'www.dahuasecurity.com' || !target.pathname.startsWith('/products')) {
+  // Cross-domain products (transmission / display / software) â€” mapping-driven
+  const EXTERNAL = ['transmission.dahuasecurity.com','display.dahuasecurity.com','software.dahuasecurity.com'];
+  if (target.hostname !== 'www.dahuasecurity.com') {
+    if (!EXTERNAL.includes(target.hostname)) {
+      return res.status(400).json({ error: 'Bad product path' });
+    }
+    // find mapping by URL, else build a generic external mapping from the query model
+    const mp = Object.values(mappings().mappings || {}).find(m => m.url === p)
+      || { domain: target.hostname.split('.')[0], model: String(req.query.model || target.pathname.split('/').pop() || 'Product'), url: p };
+    const data = await getExternalDownloads(mp);
+    res.setHeader('Cache-Control', 'public, max-age=600');
+    return res.json(data);
+  }
+  if (!target.pathname.startsWith('/products')) {
     return res.status(400).json({ error: 'Bad product path' });
   }
 
@@ -433,8 +568,74 @@ app.get('/api/product', rateLimit, async (req, res) => {
   }
 });
 
+/* Visit tracking (with country flags) */
+app.post('/api/visit', rateLimit, async (req, res) => {
+  try {
+    const ip = clientIp(req);
+    const c = await countryOf(ip);
+    const s = stats();
+    s.visits.total++;
+    s.visits.countries[c] = (s.visits.countries[c] || 0) + 1;
+    writeJson('stats.json', s);
+    res.json({ ok: true });
+  } catch { res.json({ ok: false }); }
+});
+
+/* Download tracking: /api/dl?u=<file url>&m=<model> â†’ count + redirect */
+const FILE_HOSTS = ['materialfile.dahuasecurity.com','www.dahuasecurity.com','transmission.dahuasecurity.com','display.dahuasecurity.com','software.dahuasecurity.com'];
+app.get('/api/dl', rateLimit, (req, res) => {
+  const u = String(req.query.u || '');
+  const m = String(req.query.m || 'unknown').slice(0, 100);
+  let target;
+  try { target = new URL(u); } catch { return res.status(400).send('Bad url'); }
+  if (target.protocol !== 'https:' || target.username || target.password || target.port || !FILE_HOSTS.includes(target.hostname)) return res.status(400).send('Bad url');
+  const s = stats();
+  s.downloads.total++;
+  s.downloads.byModel[m] = (s.downloads.byModel[m] || 0) + 1;
+  writeJson('stats.json', s);
+  res.redirect(302, u);
+});
+
+/* Public stats: total visits, per-country (PK + MENA flags), downloads */
+app.get('/api/stats', (req, res) => {
+  const s = stats();
+  const countries = s.visits.countries || {};
+  res.json({
+    visits: { total: s.visits.total, countries },
+    downloads: { total: s.downloads.total, byModel: s.downloads.byModel },
+    mena: MENA,
+  });
+});
+
+/* Site config (title/logo/subtitle) â€” GET public, PUT with admin key */
+app.get('/api/site-config', (req, res) => {
+  const c = siteConfig();
+  res.json({ title: c.title, logo: c.logo, subtitle: c.subtitle });
+});
+app.post('/api/site-config', rateLimit, express.json(), (req, res) => {
+  const key = String(req.headers['x-admin-key'] || '');
+  const c = siteConfig();
+  if (!process.env.ADMIN_KEY || key !== process.env.ADMIN_KEY) return res.status(401).json({ error: 'Unauthorized' });
+  const next = { ...c, title: String(req.body.title ?? c.title).slice(0,120), logo: String(req.body.logo ?? c.logo).slice(0,300), subtitle: String(req.body.subtitle ?? c.subtitle).slice(0,200) };
+  delete next.adminKey;
+  writeJson('site.json', next);
+  res.json({ ok: true });
+});
+
+/* Domain mappings â€” GET public, PUT with admin key */
+app.get('/api/mappings', (req, res) => res.json(mappings()));
+app.post('/api/mappings', rateLimit, express.json(), (req, res) => {
+  const key = String(req.headers['x-admin-key'] || '');
+  const c = siteConfig();
+  if (!process.env.ADMIN_KEY || key !== process.env.ADMIN_KEY) return res.status(401).json({ error: 'Unauthorized' });
+  const next = { mappings: req.body.mappings || {}, siteSearch: req.body.siteSearch || mappings().siteSearch };
+  writeJson('domains.json', next);
+  cache.clear();
+  res.json({ ok: true });
+});
+
 /* ------------------------------------------------------------------ *
- * Pages — every non-API path renders the single-page UI.
+ * Pages â€” every non-API path renders the single-page UI.
  * ------------------------------------------------------------------ */
 
 const INDEX = path.join(__dirname, 'public', 'index.html');
@@ -473,3 +674,9 @@ app.listen(PORT, () => {
   console.log(`[${BUILD}] Dahua download portal running on http://localhost:${PORT}`);
   console.log(`[${BUILD}] UI file: ${INDEX} (${fs.existsSync(INDEX) ? 'found' : 'MISSING'})`);
 });
+
+
+
+
+
+

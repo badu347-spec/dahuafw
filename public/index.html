@@ -198,9 +198,9 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand"><span class="dot">D</span> Dahua Download Center</div>
-    <h1>Firmware, manuals &amp; datasheets — <span>in two taps.</span></h1>
-    <p class="sub">Type the model number exactly as it is on the label. We pull the latest files from Dahua's official page.</p>
+    <div class="brand" id="brandRow"><span class="dot">D</span> <span id="brandName">Dahua Download Center</span></div>
+    <h1 id="heroTitle">Firmware, manuals &amp; datasheets — <span>in two taps.</span></h1>
+    <p class="sub" id="heroSub">Type the model number exactly as it is on the label. We pull the latest files from Dahua's official page.</p>
 
     <div class="searchbar">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
@@ -225,8 +225,17 @@
 </main>
 
 <footer class="wrap" id="foot">
+  <div id="statsBar" class="statsbar">Loading visitor stats…</div>
   Files are served directly from Dahua's official servers. This is an independent helper page and is not an official Dahua website.
 </footer>
+<style>
+.statsbar{background:#fff;border:1px solid var(--line,#e6e9ef);border-radius:14px;padding:14px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.statsbar .stat{display:flex;align-items:center;gap:7px;font-size:13px;color:#101828}
+.statsbar .stat b{font-size:15px}
+.statsbar .flag{font-size:20px;line-height:1}
+.statsbar .flagnames{font-size:11px;color:#5a6472}
+.statsbar .ttl{font-size:11px;color:#8b95a5;letter-spacing:.5px;text-transform:uppercase;width:100%;margin-bottom:2px}
+</style>
 
 <script>
 (() => {
@@ -281,6 +290,7 @@
           <div class="r-model">${esc(r.model)}</div>
           <div class="r-title">${esc(r.title)}</div>
           ${r.discontinued ? '<span class="r-flag">Discontinued</span>' : ''}
+          ${r.external ? '<span class="r-flag" style="background:#e9f2ff;color:#1552c9">' + esc(r.domain) + '</span>' : ''}
         </div>
         <div class="r-go">${chev}</div>
       </div>`).join('');
@@ -298,8 +308,8 @@
           <div style="min-width:0">
             <div class="p-model">${esc(p.model)}</div>
             <div class="p-title">${esc(p.title)}</div>
-            <div class="official">Official page:
-              <a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">dahuasecurity.com</a>
+            <div class="official">${p.external ? 'Domain page' : 'Official page'}:
+              <a href="${esc(p.url || p.sourceUrl)}" target="_blank" rel="noopener">${p.external ? esc(p.domain + '.dahuasecurity.com') : 'dahuasecurity.com'}</a>
             </div>
             <div class="shareRow">
               <button class="shareBtn" id="shareBtn" data-model="${esc(p.model)}">Share this page</button>
@@ -324,7 +334,7 @@
         const ext = (f.kind || '').toLowerCase();
         const cls = ['pdf','zip','rar','bin','doc','docx','img','png','jpg'].includes(ext) ? ext : 'default';
         return `
-          <a class="file" href="${esc(f.url)}" target="_blank" rel="noopener" download>
+          <a class="file" href="/api/dl?u=${encodeURIComponent(f.url)}&m=${encodeURIComponent(p.model)}" target="_blank" rel="noopener" download>
             <div class="f-ic ${cls}">${esc(f.kind)}</div>
             <div class="f-body">
               <div class="f-name">${esc(f.name)}</div>
@@ -402,7 +412,7 @@
     if (push) history.pushState({ m: r.model }, '', '/m/' + encodeURIComponent(r.model));
     try {
       let path = r.url;
-      try { path = new URL(r.url).pathname; } catch {}
+      try { const u = new URL(r.url); path = (r.external || u.hostname !== 'www.dahuasecurity.com') ? r.url : u.pathname; } catch {}
       const resp = await fetch(`/api/product?path=${encodeURIComponent(path)}&model=${encodeURIComponent(r.model)}`);
       const data = await resp.json();
       if (data.error) throw new Error(data.error);
@@ -542,6 +552,33 @@
   window.addEventListener('popstate', route);
 
   route();
+
+  /* ---- branding, visitor stats, download stats ---- */
+  const flagOf = (cc) => cc && cc.length===2 && cc!=='XX' ? String.fromCodePoint(...[...cc.toUpperCase()].map(c=>0x1F1E6+c.charCodeAt(0)-65)) : '🌍';
+  (async () => {
+    try {
+      const c = await (await fetch('/api/site-config')).json();
+      if (c.title) document.title = c.title;
+      if (c.subtitle) $('#heroSub').textContent = c.subtitle;
+      if (c.logo) $('#brandRow').innerHTML = `<img src="${esc(c.logo)}" alt="logo" style="height:26px;vertical-align:middle" onerror="this.style.display='none'"> <span>${esc('Dahua Download Center')}</span>`;
+      const og = document.querySelector('meta[property="og:title"]'); if (c.title && og) og.setAttribute('content', c.title);
+    } catch {}
+  })();
+  fetch('/api/visit', { method: 'POST' }).catch(()=>{});
+  (async () => {
+    try {
+      const s = await (await fetch('/api/stats')).json();
+      const others = Object.entries(s.visits.countries||{}).filter(([c])=>!s.mena.includes(c));
+      const otherSum = others.reduce((a,[,n])=>a+n,0);
+      const menaRows = s.mena.filter(c=>(s.visits.countries||{})[c]).map(c=>`<span class="stat"><span class="flag">${flagOf(c)}</span><b>${s.visits.countries[c]}</b><span class="flagnames">${c}</span></span>`).join('');
+      $('#statsBar').innerHTML = `
+        <div class="ttl">Visitors & downloads</div>
+        <span class="stat">👥 Total visits: <b>${s.visits.total}</b></span>
+        ${menaRows || '<span class="stat muted">No visitor data yet</span>'}
+        ${otherSum ? `<span class="stat"><span class="flag">🌍</span><b>${otherSum}</b><span class="flagnames">Other</span></span>` : ''}
+        <span class="stat">⬇️ Total downloads: <b>${s.downloads.total}</b></span>`;
+    } catch { $('#statsBar').textContent = ''; }
+  })();
 })();
 </script>
 </body>

@@ -9,8 +9,10 @@ RUN npm install --omit=dev --no-audit --no-fund
 # 2. Application code.
 COPY server.js ./
 COPY public ./public
+COPY seed-data ./seed-data
+RUN node --check server.js
 
-# 3. Fail the BUILD — not the running site — if the UI is missing or empty.
+# 3. Fail the BUILD ??? not the running site ??? if the UI is missing or empty.
 #    A deploy that cannot serve the page should never go live.
 RUN test -s public/index.html \
     || (echo "=========================================================="; \
@@ -26,3 +28,4 @@ ENV PORT=8080
 EXPOSE 8080
 
 CMD ["node", "server.js"]
+
