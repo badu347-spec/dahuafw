@@ -1,108 +1,968 @@
-﻿<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Portal Admin â€” Dahua Downloads</title>
-<style>
-:root{--ink:#101828;--ink2:#5a6472;--line:#e6e9ef;--red:#e60012}
-*{box-sizing:border-box;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif}
-body{margin:0;background:#f5f6f8;color:var(--ink)}
-.wrap{max-width:860px;margin:24px auto;padding:0 16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-h2{margin:0 0 12px;font-size:18px}
-label{display:block;font-size:12px;color:var(--ink2);margin:10px 0 4px}
-input,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit}
-textarea{min-height:220px;font-family:ui-monospace,monospace;font-size:12px}
-button{background:var(--red);color:#fff;border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14px;cursor:pointer}
-button.sec{background:#fff;color:var(--red);border:1px solid var(--red)}
-.msg{font-size:13px;color:#067647;margin-top:8px}
-.err{font-size:13px;color:var(--red);margin-top:8px}
-.stat{display:inline-block;background:#f5f6f8;border-radius:10px;padding:8px 14px;margin:4px;font-size:13px}
-.flag{font-size:20px}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <div class="card" id="login">
-    <h2>ðŸ” Admin</h2>
-    <label>Admin key</label>
-    <input id="key" type="password" placeholder="Enter admin password">
-    <button onclick="load()">Login</button>
-    <div class="err" id="lerr"></div>
-  </div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Administration | Dahua Pakistan Care Portal</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px 'Segoe UI',Arial,sans-serif;background:#f3f5f8;color:#182230}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:#e60012;color:white;font-weight:600}button.secondary{background:#edf0f5;color:#344054}button:disabled{opacity:.5;cursor:wait}input,select,textarea{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:8px;background:white;color:#182230}label{display:block;font-weight:600;margin:16px 0 6px}header{position:sticky;top:0;z-index:5;background:#111827;color:white;display:flex;align-items:center;gap:14px;padding:16px 24px;min-height:76px}header strong{font-size:17px}small,.muted{color:#667085}header small{color:#aab4c5;display:block;margin-top:4px}.logo{width:42px;height:42px;border-radius:9px;background:#e60012;display:grid;place-items:center;color:white;font-weight:800;font-size:23px;flex:none}.logo img{max-width:100%;max-height:100%;object-fit:contain}.grow{flex:1}aside{background:#1b2638;color:white;padding:24px 14px;position:sticky;top:76px;height:calc(100vh - 76px);width:230px;flex:none}aside button{display:block;width:100%;text-align:left;background:transparent;margin:5px 0;color:#d7dfeb}aside button.active{background:#e60012;color:white}aside a{display:block;color:#d7dfeb;padding:16px;text-decoration:none}.shell{display:flex}main{flex:1;min-width:0;padding:30px;max-width:1300px}h1{font-size:27px;margin:0 0 6px}h2{font-size:17px;margin:0 0 14px}.card{background:white;border:1px solid #e0e5ed;border-radius:14px;padding:22px;margin:20px 0;box-shadow:0 2px 5px #18223006}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.metric{background:white;border:1px solid #e0e5ed;border-radius:12px;padding:20px}.metric b{display:block;font-size:30px;margin-top:10px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.actions{margin-top:20px}.status{margin:12px 0;color:#067647;white-space:pre-wrap}.error{color:#b42318}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:12px 8px;border-bottom:1px solid #e6e9ef;overflow-wrap:anywhere}th{font-size:12px;color:#667085}td button{padding:7px 10px;margin:2px}a{color:#b80010}.preview{background:#111827;color:white;padding:20px;border-radius:10px;display:flex;align-items:center;gap:12px}.login{max-width:420px;margin:70px auto;padding:28px} [hidden]{display:none!important}.bar{height:7px;background:#edf0f5;border-radius:5px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#e60012}.listrow{padding:12px 0;border-bottom:1px solid #eee}dialog{border:1px solid #ddd;border-radius:14px;width:min(520px,94vw);padding:24px}dialog::backdrop{background:#11182788}@media(max-width:720px){header{padding:12px;min-height:68px}header strong{font-size:14px}.shell{display:block}aside{position:static;width:100%;height:auto;display:flex;overflow:auto;padding:8px;gap:5px}aside button{width:auto;white-space:nowrap}aside a{white-space:nowrap}main{padding:16px}.card{padding:16px}.login{margin:30px 12px}header button{padding:8px}}
+</style></head><body><header><div class="logo" id="headerLogo">D</div><div class="grow"><strong id="adminPortalName">Dahua Pakistan Care Portal</strong><small>Administration Center</small></div><button id="logout" class="secondary" hidden>Logout</button></header>
+<div id="login" class="card login"><h1>Admin access</h1><p class="muted">Enter your administrator key to manage portal settings.</p><form id="loginForm"><label for="key">Admin key</label><input id="key" type="password" required autocomplete="current-password"><div class="actions"><button>Sign in</button></div></form><div id="loginMsg" class="status error" role="status"></div></div>
+<div id="panel" class="shell" hidden><aside aria-label="Dashboard navigation"><button data-page="overview" class="active">Overview</button><button data-page="branding">Site Branding</button><button data-page="mappings">Product Mappings</button><button data-page="auth">Authentication</button><button data-page="smb">SMB Solutions</button><button data-page="health">System Health</button><a href="/" target="_blank" rel="noopener">View live portal</a></aside><main>
+<section id="overview"><h1>Overview</h1><p class="muted">Portal activity and usage statistics</p><div class="grid"><div class="metric">Recorded visits<b id="visits">-</b></div><div class="metric">Download clicks<b id="downloads">-</b></div><div class="metric">Country codes<b id="countries">-</b></div><div class="metric">Mapped fragments<b id="mapCount">-</b></div></div><div class="row actions"><button class="secondary" id="refreshStats">Refresh statistics</button></div><div id="statsMsg" class="status" role="status"></div><div class="grid"><div class="card"><h2>Country distribution</h2><div id="countryList"></div></div><div class="card"><h2>Top downloaded models</h2><div id="modelList"></div></div></div></section>
+<section id="branding" hidden>
+<h1>Site Branding</h1>
+<p class="muted">Manage the identity and appearance of your customer portal.</p>
 
-  <div id="panel" style="display:none">
-    <div class="card">
-      <h2>ðŸ· Site branding</h2>
-      <label>Page title (browser tab + SEO)</label>
-      <input id="c_title">
-      <label>Logo image URL (leave empty for the "D" badge)</label>
-      <input id="c_logo">
-      <label>Hero subtitle text</label>
-      <input id="c_sub">
-      <button onclick="saveConfig()">Save Branding</button>
-      <div class="msg" id="cmsg"></div>
-    </div>
+<div class="card">
+    <h2>Portal configuration</h2>
 
-    <div class="card">
-      <h2>ðŸŒ Cross-domain model mappings</h2>
-      <p style="font-size:12px;color:var(--ink2)">When www.dahuasecurity.com finds nothing, these map a model fragment â†’ transmission / display / software product page. Keys are lowercase fragments; longest match wins.</p>
-      <textarea id="maps" spellcheck="false"></textarea>
-      <button onclick="saveMaps()">Save Mappings</button>
-      <button class="sec" onclick="loadMaps()">Reload from server</button>
-      <div class="msg" id="mmsg"></div>
-    </div>
+    <form id="brandForm">
 
-    <div class="card">
-      <h2>ðŸ“Š Stats</h2>
-      <div id="stats"></div>
-    </div>
-  </div>
+        <label for="portalName">Portal display name</label>
+        <input id="portalName" maxlength="80" required>
+
+        <label for="title">Browser title / SEO title</label>
+        <input id="title" maxlength="120" required>
+
+        <label for="logo">Logo image URL (HTTPS)</label>
+        <input id="logo" type="url" maxlength="300"
+            placeholder="https://... (empty for default D badge)">
+
+        <label for="logoHeight">Logo height (22-64 px)</label>
+        <input id="logoHeight" type="number"
+            min="22" max="64" step="1" value="36" required>
+
+        <label for="subtitle">Download page subtitle</label>
+        <textarea id="subtitle" maxlength="200" rows="3"></textarea>
+
+        <hr style="border:0;border-top:1px solid #ddd;margin:28px 0">
+<h2>Social Media &amp; SEO</h2>
+<p class="muted">Configure WhatsApp and social media link previews.</p>
+
+<label for="ogTitle">Social preview title</label>
+<input id="ogTitle" maxlength="120" required>
+
+<label for="ogDescription">Social preview description</label>
+<textarea id="ogDescription" maxlength="300" rows="3" required></textarea>
+
+<label for="ogImage">Social thumbnail URL (HTTPS)</label>
+<input id="ogImage" type="url" maxlength="500" placeholder="https://.../social-preview.jpg">
+<p class="muted">Recommended image size: 1200 x 630 pixels.</p>
+
+<label for="seoDescription">SEO description</label>
+<textarea id="seoDescription" maxlength="300" rows="3" required></textarea>
+
+<hr style="border:0;border-top:1px solid #ddd;margin:28px 0">
+<label>Logo placement</label>
+        <p class="muted">Top-left of the portal content area.</p>
+
+        <label>Live branding preview</label>
+
+        <div class="preview">
+            <div id="previewLogo" class="logo">D</div>
+            <div style="min-width:0;overflow-wrap:anywhere">
+                <strong id="previewName">Dahua Pakistan Care Portal</strong>
+                <div id="previewSub" style="margin-top:6px"></div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Save Branding</button>
+        </div>
+
+    </form>
+
+    <div id="brandMsg" class="status" role="status"></div>
 </div>
-<script>
-let KEY='';
-const $=s=>document.querySelector(s);
-async function load(){
-  KEY = $('#key').value.trim();
-  try{
-    const c = await (await fetch('/api/site-config')).json();
-    // verify key by trying a POST â€” use stats fetch as sanity
-    $('#login').style.display='none'; $('#panel').style.display='block';
-    $('#c_title').value=c.title||''; $('#c_logo').value=c.logo||''; $('#c_sub').value=c.subtitle||'';
-    loadMaps(); loadStats();
-  }catch(e){ $('#lerr').textContent='Login failed'; }
-}
-async function loadMaps(){
-  const m = await (await fetch('/api/mappings')).json();
-  $('#maps').value = JSON.stringify(m.mappings||{}, null, 2);
-}
-async function saveMaps(){
-  try{
-    const mappings = JSON.parse($('#maps').value);
-    const siteSearch = await (await fetch('/api/mappings')).json().then(j=>j.siteSearch||{});
-    const r = await fetch('/api/mappings',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':KEY},body:JSON.stringify({mappings,siteSearch})});
-    if(!r.ok) throw 0;
-    $('#mmsg').textContent='âœ… Saved';
-  }catch(e){ $('#mmsg').textContent='âŒ Invalid JSON or wrong key'; }
-}
-async function saveConfig(){
-  const r = await fetch('/api/site-config',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':KEY},body:JSON.stringify({
-    title:$('#c_title').value, logo:$('#c_logo').value, subtitle:$('#c_sub').value })});
-  $('#cmsg').textContent = r.ok ? 'âœ… Saved â€” refresh the portal page' : 'âŒ Failed';
-}
-async function loadStats(){
-  const s = await (await fetch('/api/stats')).json();
-  const flag = cc => String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65));
-  const countries = Object.entries(s.visits.countries||{}).sort((a,b)=>b[1]-a[1])
-    .map(([c,n])=>`<span class="stat"><span class="flag">${flag(c)}</span> ${c}: <b>${n}</b></span>`).join('') || '<span class="stat">No visits yet</span>';
-  const top = Object.entries(s.downloads.byModel||{}).sort((a,b)=>b[1]-a[1]).slice(0,10)
-    .map(([m,n])=>`<span class="stat">${m}: <b>${n}</b></span>`).join('') || '<span class="stat">No downloads yet</span>';
-  $('#stats').innerHTML = `<p><b>Total visits:</b> ${s.visits.total}</p><div>${countries}</div>
-    <p style="margin-top:14px"><b>Total downloads:</b> ${s.downloads.total}</p><div>${top}</div>`;
-}
-</script>
-</body>
-</html>
+</section>
+<section id="mappings" hidden><h1>Product Mappings</h1><p class="muted">Manage fallback model fragments. Longest match wins.</p><div class="card"><div class="row"><input id="filter" class="grow" placeholder="Search mappings"><button id="addMap">Add mapping</button><button id="reloadMaps" class="secondary">Reload</button></div><div class="scroll"><table><thead><tr><th>Fragment</th><th>Model</th><th>Domain</th><th>Product URL</th><th>Actions</th></tr></thead><tbody id="mapRows"></tbody></table></div><div class="actions"><button id="saveMaps">Save all changes</button></div><div id="mapMsg" class="status" role="status"></div></div></section>
+<section id="auth" hidden>
+<h1>Product Authentication</h1>
+<p class="muted">Pakistan verification service and usage analytics</p>
 
+<div class="grid">
+    <div class="metric">Total queries<b id="authTotal">-</b></div>
+    <div class="metric">Records found<b id="authFound" style="color:#15803d">-</b></div>
+    <div class="metric">Unsuccessful<b id="authFailed" style="color:#b42318">-</b></div>
+    <div class="metric">API errors<b id="authErrors" style="color:#b45309">-</b></div>
+</div>
+
+<div class="card">
+    <h2>Verification performance</h2>
+
+    <div class="listrow">
+        Product record found rate
+        <strong id="authFoundRate">-</strong>
+        <div class="bar">
+            <i id="authFoundBar" style="width:0;background:#16a34a"></i>
+        </div>
+    </div>
+
+    <div class="listrow">
+        API response success rate
+        <strong id="authSuccessRate">-</strong>
+        <div class="bar">
+            <i id="authSuccessBar" style="width:0;background:#2563eb"></i>
+        </div>
+    </div>
+
+    <div class="listrow">
+        Unclassified responses:
+        <strong id="authUnknown">-</strong>
+    </div>
+
+    <div class="actions">
+        <button id="refreshAuth" class="secondary">Refresh statistics</button>
+    </div>
+
+    <div id="authStatsMsg" class="status" role="status"></div>
+</div>
+
+<div class="card">
+    <h2>Service information</h2>
+    <p>Country / Region: Pakistan</p>
+    <p>Source: Dahua Product Authentication API</p>
+    <p>Rate limit: 5 requests per minute per IP.</p>
+    <p>Statistics contain aggregate counts only. Customer serial numbers are not stored by this application.</p>
+    <a href="https://previous.dahuasecurity.com/mena/support/Product-Authentication-Query/Pakistan" target="_blank" rel="noopener noreferrer">Official authentication portal</a>
+</div>
+</section>
+
+<!-- V4.9 SMB ADMIN DASHBOARD -->
+
+<section id="smb" hidden>
+
+    <h1>SMB Solution Management</h1>
+
+    <p class="muted">
+        Monitor official Dahua SMB resources,
+        document availability and persistent cache.
+    </p>
+
+    <div class="grid">
+        <div class="metric">
+            Total solutions
+            <b id="smbAdminTotal">-</b>
+        </div>
+
+        <div class="metric">
+            Cached documents
+            <b id="smbAdminDocuments">-</b>
+        </div>
+
+        <div class="metric">
+            Applications
+            <b id="smbAdminApplications">-</b>
+        </div>
+
+        <div class="metric">
+            Scenarios
+            <b id="smbAdminScenarios">-</b>
+        </div>
+
+        <div class="metric">
+            With documents
+            <b id="smbAdminAvailable">-</b>
+        </div>
+
+        <div class="metric">
+            Without documents
+            <b id="smbAdminEmpty">-</b>
+        </div>
+
+        <div class="metric">
+            Checked solutions
+            <b id="smbAdminChecked">-</b>
+        </div>
+
+        <div class="metric">
+            Not yet checked
+            <b id="smbAdminUnchecked">-</b>
+        </div>
+    </div>
+
+    <div class="card">
+
+        <h2>Cache Management</h2>
+
+        <p>Catalog status:
+            <strong id="smbAdminCacheStatus">-</strong>
+        </p>
+
+        <p>Last successful catalog refresh:
+            <strong id="smbAdminUpdated">-</strong>
+        </p>
+
+        <p>Cache validity:
+            <strong id="smbAdminTTL">-</strong>
+        </p>
+
+        <p class="muted">
+            Resources are refreshed on demand after
+            the cache validity period expires.
+        </p>
+
+        <div class="row actions">
+            <button type="button"
+                    class="secondary"
+                    id="smbAdminReload">
+                Reload status
+            </button>
+
+            <button type="button"
+                    id="smbAdminRefreshCatalog">
+                Refresh catalog
+            </button>
+        </div>
+
+        <div id="smbAdminMsg"
+             class="status"
+             role="status"
+             aria-live="polite">
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Solution Status</h2>
+
+        <p class="muted">
+            Document counts reflect cached resources.
+            Not cached does not mean unavailable.
+        </p>
+
+        <div class="row">
+            <input id="smbAdminFilter"
+                   class="grow"
+                   placeholder="Search solutions">
+
+            <select id="smbAdminCategory">
+                <option value="all">All categories</option>
+                <option value="application">Applications</option>
+                <option value="scenario">Scenarios</option>
+            </select>
+        </div>
+
+        <div class="scroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Solution</th>
+                        <th>Category</th>
+                        <th>Documents</th>
+                        <th>Cache status</th>
+                        <th>Last refresh</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="smbAdminRows"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <!-- V4.9 SMB USAGE ANALYTICS DASHBOARD -->
+
+    <div class="card">
+        <h2>SMB Usage Analytics</h2>
+
+        <p class="muted">
+            Recorded customer activity.
+            Views are not unique visitors and download
+            clicks are not confirmed completed downloads.
+        </p>
+
+        <div class="grid">
+
+            <div class="metric">
+                Solution views
+                <b id="smbAnalyticsViews">-</b>
+            </div>
+
+            <div class="metric">
+                Download clicks
+                <b id="smbAnalyticsDownloads">-</b>
+            </div>
+
+            <div class="metric">
+                Application views
+                <b id="smbAnalyticsApplications">-</b>
+            </div>
+
+            <div class="metric">
+                Scenario views
+                <b id="smbAnalyticsScenarios">-</b>
+            </div>
+
+        </div>
+
+        <div class="actions">
+            <button type="button"
+                    class="secondary"
+                    id="refreshSMBAnalytics">
+                Refresh analytics
+            </button>
+        </div>
+
+        <div id="smbAnalyticsMsg"
+             class="status"
+             role="status"
+             aria-live="polite">
+        </div>
+
+        <p class="muted">
+            Last recorded activity:
+            <strong id="smbAnalyticsUpdated">-</strong>
+        </p>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Most Viewed Solutions</h2>
+            <div id="smbTopViews"></div>
+        </div>
+
+        <div class="card">
+            <h2>Most Downloaded Solutions</h2>
+            <div id="smbTopDownloads"></div>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Application vs Scenario Interest</h2>
+
+        <div id="smbCategoryInterest"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Most Downloaded Documents</h2>
+
+        <div class="scroll">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Document</th>
+                        <th>Solution</th>
+                        <th>Format</th>
+                        <th>Clicks</th>
+                    </tr>
+                </thead>
+
+                <tbody id="smbTopDocuments"></tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- END V4.9 SMB USAGE ANALYTICS DASHBOARD -->
+
+</section>
+<!-- END V4.9 SMB ADMIN DASHBOARD -->
+
+<section id="health" hidden><h1>System Health</h1><div class="card"><h2>Production API status</h2><div id="healthRows"></div><button class="secondary" id="refreshHealth">Refresh health</button><div id="healthMsg" class="status" role="status"></div></div></section>
+</main></div><dialog id="editor"><form id="mapForm"><h2>Edit product mapping</h2><label for="fragment">Model fragment</label><input id="fragment" required maxlength="100"><label for="model">Product model</label><input id="model" required maxlength="120"><label for="domain">Domain</label><input id="domain" required maxlength="60" placeholder="transmission, display, software"><label for="url">Official product URL</label><input id="url" type="url" required><div class="row actions"><button>Apply change</button><button type="button" class="secondary" id="cancelMap">Cancel</button></div><div id="editorMsg" class="status error"></div></form></dialog>
+<script>
+'use strict';const $=id=>document.getElementById(id);let KEY='',maps=Object.create(null),editing=null,dirty=false;const hosts=['transmission.dahuasecurity.com','display.dahuasecurity.com','software.dahuasecurity.com'];function msg(id,t,error=false){$(id).textContent=t;$(id).classList.toggle('error',error)}async function api(path,body){const r=await fetch(path,{cache:'no-store',...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':KEY},body:JSON.stringify(body)})});if(!r.ok)throw Error(r.status===401?'Invalid admin key':`Request failed (${r.status})`);return r.json()}function logoAt(id,url){const el=$(id);el.textContent='D';if(!url)return;try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return;const img=document.createElement('img');img.alt='Portal logo';img.referrerPolicy='no-referrer';img.onload=()=>{el.replaceChildren(img)};img.src=u.href}catch{}}function page(name){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==name);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='health')health();if(name==='auth')loadAuthStats();if(name==='smb'){loadSMBAdmin();loadSMBAnalytics()}}
+$('loginForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;KEY=$('key').value.trim();try{await api('/api/admin/verify',{});const c=await api('/api/site-config');applyBrandConfig(c);await loadMaps();$('key').value='';$('login').hidden=true;$('panel').hidden=false;$('logout').hidden=false;stats();}catch(e){KEY='';msg('loginMsg',e.message,true)}finally{b.disabled=false}};$('logout').onclick=()=>{if(dirty&&!confirm('Discard unsaved mapping changes?'))return;KEY='';location.reload()};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));$('logo').oninput=preview;$('subtitle').oninput=preview;
+function preview() {
+    const name = $('portalName').value.trim()
+        || 'Dahua Pakistan Care Portal';
+
+    const height = Math.max(22, Math.min(64,
+        Number($('logoHeight').value) || 36));
+
+    $('previewName').textContent = name;
+    $('previewSub').textContent = $('subtitle').value;
+
+    const box = $('previewLogo');
+
+    box.style.height = height + 'px';
+    box.style.width = height + 'px';
+    box.style.fontSize = Math.round(height * 0.55) + 'px';
+
+    logoAt('previewLogo', $('logo').value.trim());
+}
+
+function applyBrandConfig(c) {
+    $('portalName').value = c.portalName
+        || 'Dahua Pakistan Care Portal';
+
+    $('title').value = c.title
+        || 'Dahua Pakistan Care Portal';
+
+    $('logo').value = c.logo || '';
+    $('logoHeight').value = c.logoHeight || 36;
+    $('subtitle').value = c.subtitle || '';
+    $('ogTitle').value = c.ogTitle || 'Dahua Pakistan Care Portal';
+    $('ogDescription').value = c.ogDescription || 'Download firmware, user manuals and datasheets. Access product authentication and warranty information.';
+    $('ogImage').value = c.ogImage || '';
+    $('seoDescription').value = c.seoDescription || 'Dahua Pakistan Care Portal - Product Downloads and Authentication.';
+
+    $('adminPortalName').textContent = $('portalName').value;
+
+    logoAt('headerLogo', c.logo);
+
+    preview();
+}
+
+$('brandForm').onsubmit = async e => {
+    e.preventDefault();
+
+    const button = e.submitter;
+    if (button) button.disabled = true;
+
+    try {
+        const logo = $('logo').value.trim();
+
+        if (logo) {
+            const u = new URL(logo);
+
+            if (u.protocol !== 'https:' ||
+                u.username || u.password) {
+                throw Error('Use a valid HTTPS logo URL');
+            }
+        }
+
+        const data = {
+            portalName: $('portalName').value.trim(),
+            title: $('title').value.trim(),
+            logo,
+            logoHeight: Number($('logoHeight').value),
+            subtitle: $('subtitle').value,
+            ogTitle: $('ogTitle').value.trim(),
+            ogDescription: $('ogDescription').value.trim(),
+            ogImage: $('ogImage').value.trim(),
+            seoDescription: $('seoDescription').value.trim()
+        };
+
+        if (!data.portalName || !data.title) {
+            throw Error('Portal name and title are required');
+        }
+
+        if (!Number.isInteger(data.logoHeight) ||
+            data.logoHeight < 22 || data.logoHeight > 64) {
+            throw Error('Logo height must be between 22 and 64 px');
+        }
+
+        await api('/api/site-config', data);
+
+        const saved = await api('/api/site-config');
+
+        if (Object.keys(data).some(k => saved[k] !== data[k])) {
+            throw Error('Saved settings could not be verified');
+        }
+
+        applyBrandConfig(saved);
+
+        msg('brandMsg',
+            'Branding saved and verified. Refresh the customer portal.');
+
+    } catch (e) {
+        msg('brandMsg', e.message, true);
+
+    } finally {
+        if (button) button.disabled = false;
+    }
+};
+
+$('portalName').oninput = preview;
+$('logoHeight').oninput = preview;
+$('logo').oninput = preview;
+$('subtitle').oninput = preview;
+
+async function loadMaps(){const m=await api('/api/mappings');maps=Object.assign(Object.create(null),m.mappings||{});dirty=false;renderMaps()}function renderMaps(){const body=$('mapRows');body.replaceChildren();$('mapCount').textContent=Object.keys(maps).length;const q=$('filter').value.toLowerCase();for(const [k,v] of Object.entries(maps).sort(([a],[b])=>a.localeCompare(b))){if(![k,v.model,v.domain,v.url].join(' ').toLowerCase().includes(q))continue;const tr=body.insertRow();for(const t of [k,v.model,v.domain,v.url])tr.insertCell().textContent=t||'';const td=tr.insertCell();for(const [label,fn] of [['Edit',()=>edit(k)],['Delete',()=>{if(confirm('Remove mapping '+k+'?')){delete maps[k];dirty=true;renderMaps();msg('mapMsg','Unsaved changes')}}]]){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.onclick=fn;td.append(b)}}}function edit(k=null){editing=k;const v=maps[k]||{};$('fragment').value=k||'';$('model').value=v.model||'';$('domain').value=v.domain||'';$('url').value=v.url||'';msg('editorMsg','');$('editor').showModal()}$('addMap').onclick=()=>edit();$('cancelMap').onclick=()=>$('editor').close();$('filter').oninput=renderMaps;$('mapForm').onsubmit=e=>{e.preventDefault();try{const k=$('fragment').value.trim().toLowerCase();if(!k||['__proto__','constructor','prototype'].includes(k))throw Error('Invalid fragment');if(k!==editing&&Object.hasOwn(maps,k))throw Error('Fragment already exists');const u=new URL($('url').value);if(u.protocol!=='https:'||u.username||u.password||u.port||!hosts.includes(u.hostname))throw Error('Use an approved official Dahua HTTPS product URL');const model=$('model').value.trim(),domain=$('domain').value.trim();if(!model||!domain)throw Error('Model and domain are required');const previous=maps[editing]||{};if(editing!==null)delete maps[editing];maps[k]={...previous,model,domain,url:u.href};dirty=true;renderMaps();$('editor').close();msg('mapMsg','Unsaved changes')}catch(e){msg('editorMsg',e.message,true)}};$('reloadMaps').onclick=async()=>{if(dirty&&!confirm('Discard unsaved changes?'))return;try{await loadMaps();msg('mapMsg','Reloaded')}catch(e){msg('mapMsg',e.message,true)}};$('saveMaps').onclick=async()=>{try{const latest=await api('/api/mappings');await api('/api/mappings',{mappings:maps,siteSearch:latest.siteSearch||{}});const saved=await api('/api/mappings');if(JSON.stringify(saved.mappings)!==JSON.stringify(maps))throw Error('Saved mappings could not be verified');dirty=false;msg('mapMsg','Saved and verified')}catch(e){msg('mapMsg',e.message,true)}};
+function bars(id,entries){const el=$(id);el.replaceChildren();const max=Math.max(1,...entries.map(x=>Number(x[1])||0));if(!entries.length)el.textContent='No activity yet';for(const [name,n] of entries){const row=document.createElement('div');row.className='listrow';row.textContent=`${name}: ${n}`;const bar=document.createElement('div');bar.className='bar';const i=document.createElement('i');i.style.width=Math.max(0,Math.min(100,Number(n)/max*100))+'%';bar.append(i);row.append(bar);el.append(row)}}async function stats(){try{const s=await api('/api/stats');$('visits').textContent=s.visits.total;$('downloads').textContent=s.downloads.total;const c=Object.entries(s.visits.countries||{}).sort((a,b)=>b[1]-a[1]);$('countries').textContent=c.length;bars('countryList',c);bars('modelList',Object.entries(s.downloads.byModel||{}).sort((a,b)=>b[1]-a[1]).slice(0,10));msg('statsMsg','')}catch(e){msg('statsMsg',e.message,true)}}$('refreshStats').onclick=stats;async function health(){try{const h=await api('/api/health');$('healthRows').replaceChildren();for(const [k,v] of Object.entries({Status:h.ok?'Healthy':'Unhealthy',Build:h.build,'Node.js':h.node,'Frontend bytes':h.uiBytes})){const p=document.createElement('p');p.textContent=k+': '+v;$('healthRows').append(p)}msg('healthMsg','Updated')}catch(e){msg('healthMsg',e.message,true)}}$('refreshHealth').onclick=health;
+
+
+async function loadAuthStats() {
+    const button = $('refreshAuth');
+    button.disabled = true;
+
+    const fields = {
+        authTotal: 'total',
+        authFound: 'found',
+        authFailed: 'unsuccessful',
+        authErrors: 'errors',
+        authUnknown: 'unknown'
+    };
+
+    try {
+        const response = await fetch('/api/admin/auth-stats', {
+            method: 'GET',
+            cache: 'no-store',
+            headers: {'x-admin-key': KEY},
+            signal: AbortSignal.timeout(15000)
+        });
+
+        if (!response.ok) {
+            throw Error(response.status === 401
+                ? 'Unauthorized. Please sign in again.'
+                : 'Statistics unavailable (' + response.status + ')');
+        }
+
+        const data = await response.json();
+
+        const count = key => Math.max(0, Number(data[key]) || 0);
+
+        for (const [id, key] of Object.entries(fields)) {
+            $(id).textContent = count(key).toLocaleString();
+        }
+
+        const total = count('total');
+        const found = count('found');
+        const errors = count('errors');
+        const processed = Math.max(0, total - errors);
+
+        const foundRate = processed
+            ? Math.min(100, found / processed * 100)
+            : 0;
+
+        const successRate = total
+            ? Math.min(100, processed / total * 100)
+            : 0;
+
+        $('authFoundRate').textContent = processed
+            ? foundRate.toFixed(1) + '%'
+            : 'N/A';
+
+        $('authSuccessRate').textContent = total
+            ? successRate.toFixed(1) + '%'
+            : 'N/A';
+
+        $('authFoundBar').style.width = foundRate + '%';
+        $('authSuccessBar').style.width = successRate + '%';
+
+        msg('authStatsMsg', 'Updated: ' + new Date().toLocaleString('en-GB', {
+            timeZone: 'Asia/Karachi'
+        }) + ' PKT');
+
+    } catch (e) {
+        for (const id of Object.keys(fields)) {
+            $(id).textContent = '-';
+        }
+
+        $('authFoundRate').textContent = '-';
+        $('authSuccessRate').textContent = '-';
+        $('authFoundBar').style.width = '0%';
+        $('authSuccessBar').style.width = '0%';
+
+        msg('authStatsMsg', e.message, true);
+
+    } finally {
+        button.disabled = false;
+    }
+}
+
+$('refreshAuth').onclick = loadAuthStats;
+
+
+
+/* V4.9 SMB ADMIN CONTROLLER */
+
+let smbAdminData = null;
+let smbAdminBusy = false;
+
+function smbAdminDate(value) {
+    if (!value) return 'Not recorded';
+
+    const date = new Date(value);
+
+    if (!Number.isFinite(date.getTime())) {
+        return 'Unknown';
+    }
+
+    return date.toLocaleString('en-GB', {
+        timeZone: 'Asia/Karachi',
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true
+    }) + ' PKT';
+}
+
+async function smbAdminRequest(path, body) {
+    const ctrl = new AbortController();
+
+    const timer = setTimeout(
+        () => ctrl.abort(),
+        90000
+    );
+
+    try {
+        const headers = {
+            'x-admin-key': KEY
+        };
+
+        const options = {
+            headers,
+            cache: 'no-store',
+            signal: ctrl.signal
+        };
+
+        if (body !== undefined) {
+            options.method = 'POST';
+            headers['Content-Type'] = 'application/json';
+            options.body = JSON.stringify(body);
+        }
+
+        const response = await fetch(path, options);
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.error ||
+                'Request failed (' + response.status + ')'
+            );
+        }
+
+        return data;
+
+    } finally {
+        clearTimeout(timer);
+    }
+}
+
+function setSMBAdminBusy(value) {
+    smbAdminBusy = value;
+
+    $('smbAdminReload').disabled = value;
+    $('smbAdminRefreshCatalog').disabled = value;
+
+    document.querySelectorAll(
+        '#smbAdminRows button'
+    ).forEach(button => {
+        button.disabled = value;
+    });
+}
+
+function renderSMBAdmin(data) {
+    smbAdminData = data;
+
+    const fields = {
+        smbAdminTotal: 'totalSolutions',
+        smbAdminDocuments: 'totalDocuments',
+        smbAdminApplications: 'applications',
+        smbAdminScenarios: 'scenarios',
+        smbAdminAvailable: 'withDocuments',
+        smbAdminEmpty: 'withoutDocuments',
+        smbAdminChecked: 'checkedSolutions',
+        smbAdminUnchecked: 'uncheckedSolutions'
+    };
+
+    for (const [id, key] of Object.entries(fields)) {
+        $(id).textContent = data[key] ?? 0;
+    }
+
+    $('smbAdminCacheStatus').textContent =
+        data.catalogStatus || 'Unknown';
+
+    $('smbAdminUpdated').textContent =
+        smbAdminDate(data.catalogUpdatedAt);
+
+    $('smbAdminTTL').textContent =
+        data.cacheTTLHours + ' hours';
+
+    renderSMBAdminRows();
+}
+
+function renderSMBAdminRows() {
+    const body = $('smbAdminRows');
+
+    body.replaceChildren();
+
+    if (!smbAdminData) return;
+
+    const query = $('smbAdminFilter')
+        .value.trim().toLowerCase();
+
+    const category = $('smbAdminCategory').value;
+
+    const solutions = (smbAdminData.solutions || [])
+        .filter(item =>
+            item.name.toLowerCase().includes(query) &&
+            (category === 'all' ||
+             item.category === category)
+        );
+
+    if (!solutions.length) {
+        const row = body.insertRow();
+        const cell = row.insertCell();
+
+        cell.colSpan = 6;
+
+        cell.textContent = smbAdminData.totalSolutions
+            ? 'No matching solutions.'
+            : 'Catalog not cached. Refresh catalog to begin.';
+
+        return;
+    }
+
+    for (const item of solutions) {
+        const row = body.insertRow();
+
+        const values = [
+            item.name,
+            item.category === 'scenario'
+                ? 'Scenario'
+                : 'Application',
+            item.total === null
+                ? 'Not checked'
+                : String(item.total),
+            item.status,
+            smbAdminDate(item.updatedAt)
+        ];
+
+        for (const value of values) {
+            row.insertCell().textContent = value;
+        }
+
+        const cell = row.insertCell();
+        const button = document.createElement('button');
+
+        button.type = 'button';
+        button.className = 'secondary';
+        button.textContent = 'Refresh';
+        button.disabled = smbAdminBusy;
+
+        button.onclick = () =>
+            refreshSMBAdmin(item.id, item.name);
+
+        cell.append(button);
+    }
+}
+
+async function loadSMBAdmin() {
+    if (smbAdminBusy) return;
+
+    setSMBAdminBusy(true);
+
+    msg('smbAdminMsg', 'Loading SMB status...');
+
+    try {
+        const data = await smbAdminRequest(
+            '/api/admin/smb-status'
+        );
+
+        renderSMBAdmin(data);
+
+        msg(
+            'smbAdminMsg',
+            data.refreshing
+                ? 'A server refresh is currently running.'
+                : 'Status updated.'
+        );
+
+    } catch (err) {
+        msg(
+            'smbAdminMsg',
+            err.name === 'AbortError'
+                ? 'Request timed out.'
+                : err.message,
+            true
+        );
+
+    } finally {
+        setSMBAdminBusy(false);
+    }
+}
+
+async function refreshSMBAdmin(target, name) {
+    if (smbAdminBusy) return;
+
+    setSMBAdminBusy(true);
+
+    msg(
+        'smbAdminMsg',
+        'Refreshing ' + name + '... Please wait.'
+    );
+
+    try {
+        const data = await smbAdminRequest(
+            '/api/admin/smb-refresh',
+            { target }
+        );
+
+        if (!data.ok) {
+            throw new Error('Refresh could not be verified.');
+        }
+
+        const status = await smbAdminRequest(
+            '/api/admin/smb-status'
+        );
+
+        renderSMBAdmin(status);
+
+        msg(
+            'smbAdminMsg',
+            name + ' refreshed successfully.'
+        );
+
+    } catch (err) {
+        msg(
+            'smbAdminMsg',
+            err.name === 'AbortError'
+                ? 'Request timed out. Reload status before retrying.'
+                : err.message,
+            true
+        );
+
+    } finally {
+        setSMBAdminBusy(false);
+    }
+}
+
+$('smbAdminReload').onclick = loadSMBAdmin;
+
+$('smbAdminRefreshCatalog').onclick = () =>
+    refreshSMBAdmin('catalog', 'SMB catalog');
+
+$('smbAdminFilter').oninput = renderSMBAdminRows;
+
+$('smbAdminCategory').onchange = renderSMBAdminRows;
+
+/* END V4.9 SMB ADMIN CONTROLLER */
+
+/* V4.9 SMB ANALYTICS CONTROLLER */
+
+let smbAnalyticsBusy = false;
+
+async function loadSMBAnalytics() {
+    if (smbAnalyticsBusy) return;
+
+    smbAnalyticsBusy = true;
+
+    const button = $('refreshSMBAnalytics');
+
+    button.disabled = true;
+
+    msg(
+        'smbAnalyticsMsg',
+        'Loading SMB analytics...'
+    );
+
+    try {
+        const data = await smbAdminRequest(
+            '/api/admin/smb-analytics'
+        );
+
+        const fields = {
+            smbAnalyticsViews: 'totalViews',
+            smbAnalyticsDownloads: 'totalDownloads',
+            smbAnalyticsApplications: 'applicationViews',
+            smbAnalyticsScenarios: 'scenarioViews'
+        };
+
+        for (const [id, key] of Object.entries(fields)) {
+            $(id).textContent =
+                (Number(data[key]) || 0).toLocaleString();
+        }
+
+        $('smbAnalyticsUpdated').textContent =
+            smbAdminDate(data.updatedAt);
+
+        const viewed = (data.topViewedSolutions || [])
+            .filter(item => Number(item.views) > 0)
+            .map(item => [
+                item.name,
+                item.views
+            ]);
+
+        const downloaded = (data.topDownloadedSolutions || [])
+            .filter(item => Number(item.downloads) > 0)
+            .map(item => [
+                item.name,
+                item.downloads
+            ]);
+
+        bars('smbTopViews', viewed);
+        bars('smbTopDownloads', downloaded);
+
+        const applications =
+            Number(data.applicationViews) || 0;
+
+        const scenarios =
+            Number(data.scenarioViews) || 0;
+
+        const total = applications + scenarios;
+
+        const appPercent = total
+            ? (applications / total * 100).toFixed(1)
+            : '0.0';
+
+        const scenarioPercent = total
+            ? (scenarios / total * 100).toFixed(1)
+            : '0.0';
+
+        bars('smbCategoryInterest', total ? [
+            [
+                'Applications (' + appPercent + '%)',
+                applications
+            ],
+            [
+                'Scenarios (' + scenarioPercent + '%)',
+                scenarios
+            ]
+        ] : []);
+
+        const body = $('smbTopDocuments');
+
+        body.replaceChildren();
+
+        const documents = data.topDocuments || [];
+
+        if (!documents.length) {
+            const row = body.insertRow();
+            const cell = row.insertCell();
+
+            cell.colSpan = 4;
+            cell.textContent = 'No download activity yet.';
+        }
+
+        for (const item of documents) {
+            const row = body.insertRow();
+
+            for (const value of [
+                item.name,
+                item.solution,
+                item.format,
+                item.clicks
+            ]) {
+                row.insertCell().textContent =
+                    String(value ?? '');
+            }
+        }
+
+        msg(
+            'smbAnalyticsMsg',
+            'Analytics updated.'
+        );
+
+    } catch (err) {
+        msg(
+            'smbAnalyticsMsg',
+            err.name === 'AbortError'
+                ? 'Analytics request timed out.'
+                : err.message,
+            true
+        );
+
+    } finally {
+        smbAnalyticsBusy = false;
+        button.disabled = false;
+    }
+}
+
+$('refreshSMBAnalytics').onclick = loadSMBAnalytics;
+
+/* END V4.9 SMB ANALYTICS CONTROLLER */
+
+
+</script></body></html>

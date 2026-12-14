@@ -11,6 +11,7 @@ COPY server.js ./
 COPY public ./public
 COPY seed-data ./seed-data
 RUN node --check server.js
+RUN node -e "const fs=require('fs'),vm=require('vm');for(const f of ['public/index.html','public/admin.html']){const h=fs.readFileSync(f,'utf8');const scripts=[...h.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];if(!scripts.length)throw Error('No scripts found: '+f);scripts.forEach((s,i)=>new vm.Script(s[1],{filename:f+':script-'+(i+1)}));console.log('PASS: '+f+' ('+scripts.length+' scripts)');}"
 
 # 3. Fail the BUILD ??? not the running site ??? if the UI is missing or empty.
 #    A deploy that cannot serve the page should never go live.

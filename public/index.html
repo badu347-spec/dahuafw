@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Dahua Downloads — Firmware, Manual &amp; Datasheet by Model</title>
+<title>Dahua Pakistan Care Portal</title>
 <meta name="description" content="Search any Dahua model and download its firmware, user manual and datasheet in one tap. No website digging." />
 <meta name="theme-color" content="#0b1220" />
 <meta property="og:title" content="Dahua Downloads — Firmware, Manual &amp; Datasheet" />
@@ -193,13 +193,272 @@
     #q{height:60px;font-size:17px}
   }
 </style>
+<style>
+.service-nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0 22px;
+}
+
+.service-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 54px;
+    padding: 12px 10px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 12px;
+    background: rgba(255,255,255,.10);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.service-btn:hover {
+    background: rgba(255,255,255,.20);
+}
+
+.service-btn.active {
+    background: #e60012;
+    border-color: #e60012;
+    color: #fff;
+}
+
+.service-btn svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+.service-btn:focus-visible {
+    outline: 3px solid #98a2b3;
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.auth-panel {
+    background: #fff;
+    color: #101828;
+    border: 1px solid #e6e9ef;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.auth-panel h2 {
+    margin: 12px 0 8px;
+    font-size: 22px;
+}
+
+.auth-panel p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.auth-panel .auth-icon {
+    width: 48px;
+    height: 48px;
+    color: #e60012;
+}
+
+.auth-official {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 20px;
+    background: #e60012;
+    color: #fff;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+@media(max-width:480px) {
+    .service-btn {
+        flex-direction: column;
+        font-size: 12px;
+        min-height: 76px;
+        gap: 6px;
+    }
+}
+</style>
+<style>
+.auth-form {
+    max-width: 560px;
+    margin: 24px auto 16px;
+    text-align: left;
+}
+
+.auth-region {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f6f8;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.auth-search {
+    display: flex;
+    gap: 10px;
+}
+
+#authSN {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 52px;
+    padding: 0 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+    background: #fff;
+    color: #101828;
+    font-size: 16px;
+    outline: none;
+}
+
+#authSN:focus {
+    border-color: #e60012;
+    box-shadow: 0 0 0 3px rgba(230,0,18,.08);
+}
+
+#authSearch {
+    background: #e60012;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0 24px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#authSearch:hover {
+    background: #c90010;
+}
+
+.auth-result {
+    max-width: 560px;
+    margin: 18px auto;
+    padding: 24px 16px;
+    background: #f8fafc;
+    border: 1px dashed #d0d5dd;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #667085;
+    overflow-wrap: anywhere;
+}
+
+.auth-source {
+    font-size: 11px !important;
+    color: #98a2b3 !important;
+}
+
+@media(max-width:480px) {
+    .auth-panel {
+        padding: 18px;
+    }
+
+    #authSearch {
+        padding: 0 16px;
+    }
+
+    #authSN {
+        font-size: 14px;
+    }
+}
+</style>
+
+<style>
+.smb-share {
+    display: block;
+    width: 100%;
+    padding: 12px 16px;
+    margin: 12px 0;
+    border: 0;
+    border-radius: 10px;
+    background: #d71920;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.smb-share:hover {
+    background: #b9161c;
+}
+.smb-share:focus-visible {
+    outline: 3px solid #888;
+    outline-offset: 3px;
+}
+</style>
+
 </head>
 <body>
 
 <header class="hero">
   <div class="wrap">
-    <div class="brand" id="brandRow"><span class="dot">D</span> <span id="brandName">Dahua Download Center</span></div>
-    <h1 id="heroTitle">Firmware, manuals &amp; datasheets — <span>in two taps.</span></h1>
+    <div class="brand" id="brandRow"><span class="dot">D</span> <span id="brandName">Dahua Pakistan Care Portal</span></div>
+    <nav class="service-nav" aria-label="Product services">
+    <button type="button"
+            class="service-btn active"
+            id="navDownloads"
+            aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v12m-5-5 5 5 5-5"/>
+            <path d="M4 16v5h16v-5"/>
+        </svg>
+        Product Downloads
+    </button>
+
+    <button type="button"
+            class="service-btn"
+            id="navAuth"
+            aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z"/>
+            <path d="m8 12 3 3 5-6"/>
+        </svg>
+        Product Authentication
+    </button>
+    <button type="button"
+            class="service-btn"
+            id="navSMB"
+            aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12 2 10 5-10 5L2 7z"/>
+            <path d="m2 12 10 5 10-5"/>
+            <path d="m2 17 10 5 10-5"/>
+        </svg>
+        SMB Solutions
+    </button>
+</nav>
+<div id="downloadHero">
+<h1 id="heroTitle">Firmware, manuals &amp; datasheets — <span>in two taps.</span></h1>
     <p class="sub" id="heroSub">Type the model number exactly as it is on the label. We pull the latest files from Dahua's official page.</p>
 
     <div class="searchbar">
@@ -216,13 +475,364 @@
       <button class="chip" data-m="DH-IPC-HFW">DH-IPC-HFW</button>
     </div>
   </div>
-</header>
+</div></header>
 
-<main>
+<main id="downloadMain">
   <div class="wrap stack" id="app">
     <div class="state">Enter a model number to see its downloads.</div>
   </div>
 </main>
+
+<main id="authMain" hidden>
+    <div class="wrap">
+        <div class="auth-panel">
+            <svg class="auth-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8">
+                <path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z"/>
+                <path d="m8 12 3 3 5-6"/>
+            </svg>
+
+            <h2>Product Authentication</h2>
+
+            <p>Verify Dahua product authenticity and warranty
+               information for Pakistan.</p>
+
+            <form id="authForm" class="auth-form">
+
+    <div class="auth-region">
+        <strong>Country / Region</strong>
+        <span>Pakistan</span>
+    </div>
+
+    <label for="authSN">Product Serial Number (SN)</label>
+
+    <div class="auth-search">
+        <input id="authSN"
+               type="text"
+               placeholder="Enter product serial number"
+               maxlength="64"
+               autocomplete="off"
+               autocapitalize="characters"
+               spellcheck="false"
+               required>
+
+        <button type="submit" id="authSearch">
+            Search
+        </button>
+    </div>
+
+</form>
+
+<div id="authResult" class="auth-result"
+     role="status" aria-live="polite">
+    Enter a serial number to verify your product.
+</div>
+
+<p class="auth-source">
+    Data source: Official Dahua Pakistan Authentication Portal
+</p>
+
+            <a class="auth-official"
+               href="https://previous.dahuasecurity.com/mena/support/Product-Authentication-Query/Pakistan"
+               target="_blank"
+               rel="noopener noreferrer">
+                Official Authentication Portal
+            </a>
+        </div>
+    </div>
+</main>
+
+<!-- V4.9 SMB SOLUTION CENTER -->
+
+<main id="smbMain" hidden>
+  <div class="wrap">
+    <section class="smb-panel">
+      <div class="smb-heading">
+        <span class="smb-eyebrow">DAHUA SMB RESOURCES</span>
+        <h2>SMB Solution Center</h2>
+        <p>Explore and download official Dahua solution resources.</p>
+      </div>
+
+      <div class="smb-categories">
+        <button type="button" id="smbApplications"
+                class="smb-category active" aria-pressed="true">
+          Solutions by Applications
+        </button>
+        <button type="button" id="smbScenarios"
+                class="smb-category" aria-pressed="false">
+          Solutions by Scenarios
+        </button>
+      </div>
+
+      <div id="smbNotice" role="status" aria-live="polite"></div>
+      <div id="smbList" class="smb-list"></div>
+      <div id="smbDetails" hidden></div>
+    </section>
+  </div>
+</main>
+
+<style>
+#smbMain[hidden],
+#smbDetails[hidden],
+#smbList[hidden],
+#downloadHero[hidden],
+#downloadMain[hidden],
+#authMain[hidden] {
+    display: none !important;
+}
+
+.service-nav {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.service-nav .service-btn {
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+}
+
+.smb-panel {
+    padding: 22px 0;
+}
+
+.smb-heading {
+    margin-bottom: 20px;
+}
+
+.smb-eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #d71920;
+}
+
+.smb-heading h2 {
+    font-size: 26px;
+    margin: 8px 0;
+}
+
+.smb-heading p {
+    font-size: 14px;
+    opacity: .75;
+    line-height: 1.6;
+}
+
+.smb-categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.smb-category,
+.smb-back,
+.smb-retry {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px;
+    border: 1px solid #a1a1aa;
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.smb-category.active {
+    background: #d71920;
+    color: white;
+    border-color: #d71920;
+}
+
+.smb-list {
+    display: grid;
+    gap: 10px;
+}
+
+.smb-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid rgba(128,128,128,.3);
+    border-radius: 12px;
+    background: rgba(128,128,128,.04);
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.smb-card:hover,
+.smb-card:focus-visible {
+    border-color: #d71920;
+}
+
+.smb-card-icon {
+    flex: 0 0 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: rgba(215,25,32,.09);
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+.smb-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.smb-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    display: block;
+}
+
+.smb-card-caption {
+    display: block;
+    font-size: 12px;
+    opacity: .65;
+    margin-top: 5px;
+}
+
+.smb-arrow {
+    font-size: 22px;
+    opacity: .55;
+}
+
+#smbNotice:not(:empty) {
+    padding: 14px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    background: rgba(128,128,128,.08);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.smb-detail-title {
+    font-size: 22px;
+    margin: 18px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.smb-group {
+    border: 1px solid rgba(128,128,128,.25);
+    border-radius: 12px;
+    margin: 16px 0;
+    overflow: hidden;
+}
+
+.smb-group-title {
+    padding: 14px;
+    margin: 0;
+    background: rgba(128,128,128,.08);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.smb-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-top: 1px solid rgba(128,128,128,.18);
+}
+
+.smb-format {
+    flex: 0 0 48px;
+    padding: 9px 3px;
+    text-align: center;
+    border-radius: 7px;
+    background: rgba(128,128,128,.12);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.smb-file-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.smb-file-date {
+    display: block;
+    margin-top: 5px;
+    opacity: .65;
+    font-size: 11px;
+}
+
+.smb-download {
+    background: #d71920;
+    color: #fff !important;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.smb-source {
+    display: inline-block;
+    margin: 12px 0;
+    color: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+    .service-nav {
+        gap: 5px;
+    }
+
+    .service-nav .service-btn {
+        font-size: 11px !important;
+        padding: 9px 5px !important;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .smb-category {
+        font-size: 12px;
+        padding: 10px 7px;
+    }
+
+    .smb-file {
+        gap: 8px;
+        padding: 12px 9px;
+    }
+
+    .smb-download {
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+}
+</style>
+
+
+<style>
+.smb-related {
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(128,128,128,.25);
+}
+
+.smb-related-note {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: .75;
+    margin-bottom: 16px;
+}
+</style>
+
+<!-- END V4.9 SMB SOLUTION CENTER -->
 
 <footer class="wrap" id="foot">
   <div id="statsBar" class="statsbar">Loading visitor stats…</div>
@@ -271,6 +881,8 @@
     firmware:  { ic: SVG_DOWN, bg: '#fdecee', fg: '#e60012' },
     datasheet: { ic: SVG_DOC, bg: '#e9f2ff', fg: '#1552c9' },
     manual:    { ic: SVG_BOOK, bg: '#eaf7ef', fg: '#067647' },
+    drivers:   { ic: SVG_DOWN, bg: '#e0f7fa', fg: '#087e8b' },
+    bios:      { ic: SVG_BOX, bg: '#fff1df', fg: '#b45309' },
     other:     { ic: SVG_BOX, bg: '#f2f0ff', fg: '#5b3fd1' }
   };
 
@@ -349,6 +961,10 @@
 
       const warn = g.id === 'firmware'
         ? '<div class="warn"><span class="wi">!</span><span><b>Large file.</b> Firmware zips are often 200–500\u00A0MB. Use Wi-Fi, and never switch the device off during the upgrade.</span></div>'
+        : g.id === 'bios'
+        ? '<div class="warn"><span class="wi">!</span><span><b>BIOS compatibility warning.</b> Verify the exact model, motherboard revision and processor compatibility before upgrading. Never interrupt power during a BIOS update.</span></div>'
+        : g.id === 'drivers'
+        ? '<div class="warn"><span class="wi">!</span><span><b>Driver compatibility.</b> Check your exact model and operating system before installation.</span></div>'
         : '';
 
       const hidden = g.collapsed && g.files.length > 2;
@@ -451,6 +1067,9 @@
   }
 
   function route() {
+    /* V4.9 NAVIGATION SAFETY */
+    reqId++;
+    if (/^\/(?:smb|auth)(?:\/|$)/.test(location.pathname)) return;
     const m = location.pathname.match(/^\/m\/(.+)$/);
     if (m) {
       const model = decodeURIComponent(m[1]);
@@ -475,7 +1094,7 @@
     const sh = e.target.closest('#shareBtn');
     if (sh) {
       const model = sh.dataset.model;
-      const url = location.origin + '/m/' + encodeURIComponent(model);
+      const url = 'https://dahuatech.pk' + '/m/' + encodeURIComponent(model);
       const title = model + ' — Dahua firmware, manual & datasheet';
       try {
         if (navigator.share) {
@@ -519,6 +1138,10 @@
     clearTimeout(debounce);
     if (v.length < 3) return;
     debounce = setTimeout(() => {
+      if (document.getElementById('downloadMain').hidden ||
+          /^\/(?:smb|auth)(?:\/|$)/.test(location.pathname)) {
+        return;
+      }
       history.replaceState(null, '', '/?q=' + encodeURIComponent(v));
       doSearch(v);
     }, 450);
@@ -555,13 +1178,70 @@
 
   /* ---- branding, visitor stats, download stats ---- */
   const flagOf = (cc) => cc && cc.length===2 && cc!=='XX' ? String.fromCodePoint(...[...cc.toUpperCase()].map(c=>0x1F1E6+c.charCodeAt(0)-65)) : '🌍';
-  (async () => {
+    (async () => {
     try {
-      const c = await (await fetch('/api/site-config')).json();
-      if (c.title) document.title = c.title;
-      if (c.subtitle) $('#heroSub').textContent = c.subtitle;
-      if (c.logo) $('#brandRow').innerHTML = `<img src="${esc(c.logo)}" alt="logo" style="height:26px;vertical-align:middle" onerror="this.style.display='none'"> <span>${esc('Dahua Download Center')}</span>`;
-      const og = document.querySelector('meta[property="og:title"]'); if (c.title && og) og.setAttribute('content', c.title);
+      const response = await fetch('/api/site-config', {
+        cache: 'no-store'
+      });
+
+      if (!response.ok) return;
+
+      const c = await response.json();
+
+      const portalName = c.portalName || 'Dahua Pakistan Care Portal';
+      const logoHeight = Math.max(22, Math.min(64, Number(c.logoHeight) || 36));
+
+      if (c.title) {
+        document.title = c.title;
+      }
+
+      if (typeof c.subtitle === 'string') {
+        $('#heroSub').textContent = c.subtitle;
+      }
+
+      const brandRow = document.getElementById('brandRow');
+      const brandName = document.getElementById('brandName');
+      const badge = brandRow.querySelector('.dot');
+
+      brandName.textContent = portalName;
+      brandName.style.overflowWrap = 'anywhere';
+
+      if (badge) {
+        badge.style.width = logoHeight + 'px';
+        badge.style.height = logoHeight + 'px';
+        badge.style.flexShrink = '0';
+        badge.style.fontSize = Math.round(logoHeight * 0.55) + 'px';
+      }
+
+      if (c.logo && badge) {
+        try {
+          const url = new URL(c.logo);
+
+          if (url.protocol === 'https:' && !url.username && !url.password) {
+            const img = document.createElement('img');
+
+            img.alt = portalName;
+            img.style.height = 'auto'; img.style.width = '320px'; img.style.maxHeight = logoHeight + 'px';
+            img.style.maxWidth = 'min(320px, 100%)';
+            img.style.objectFit = 'contain';
+            img.style.flexShrink = '0';
+            img.referrerPolicy = 'no-referrer';
+
+            img.onload = () => { if (url.pathname.endsWith('/portal-logo-dark.png')) brandName.style.display = 'none';
+              badge.replaceWith(img);
+            };
+
+            img.src = url.href;
+          }
+        } catch {}
+      }
+
+      const og = document.querySelector('meta[property="og:title"]');
+
+      if (c.ogTitle && og) {
+        og.setAttribute('content', c.ogTitle);
+      }
+
     } catch {}
   })();
   fetch('/api/visit', { method: 'POST' }).catch(()=>{});
@@ -579,6 +1259,983 @@
         <span class="stat">⬇️ Total downloads: <b>${s.downloads.total}</b></span>`;
     } catch { $('#statsBar').textContent = ''; }
   })();
+})();
+</script>
+<script>
+(function () {
+    const $ = id => document.getElementById(id);
+
+    const downloads = $('navDownloads');
+    const auth = $('navAuth');
+    const smb = $('navSMB');
+
+    const list = $('smbList');
+    const details = $('smbDetails');
+    const notice = $('smbNotice');
+
+    let catalog = null;
+    let catalogPending = false;
+    let category = 'application';
+    let requestId = 0;
+
+    const icons = {
+        'perimeter-protection': '🛡️',
+        'integrated-solar-powered-security': '☀️',
+        'ai-powered-surveillance': '📹',
+        'personnel-entrance-and-exit-management': '🚪',
+        'vehicle-entrance-and-exit-management': '🚘',
+        'elevator-control': '🛗',
+        'efficient-meeting-room': '🖥️',
+        'control-center': '🎛️',
+        'office-integrated-management': '🏢',
+        'precautionary-fire-prevention': '🔥',
+        'advertising-optimization': '📢',
+        'eas-loss-prevention': '🛒',
+        'fire-lane-parking-detection': '🚒',
+        'over-speed-detection': '🚦',
+        'villa-interconnection-security': '🏠',
+        'factories': '🏭',
+        'hotels': '🏨',
+        'school': '🏫'
+    };
+
+
+    /* V4.9 - Curated related application resources */
+
+    const relatedApplications = {
+        factories: [
+            'perimeter-protection',
+            'ai-powered-surveillance',
+            'personnel-entrance-and-exit-management',
+            'vehicle-entrance-and-exit-management',
+            'control-center',
+            'integrated-solar-powered-security',
+            'office-integrated-management',
+            'fire-lane-parking-detection',
+            'precautionary-fire-prevention'
+        ],
+
+        hotels: [
+            'elevator-control',
+            'ai-powered-surveillance',
+            'personnel-entrance-and-exit-management',
+            'vehicle-entrance-and-exit-management',
+            'control-center',
+            'advertising-optimization',
+            'efficient-meeting-room',
+            'office-integrated-management',
+            'fire-lane-parking-detection',
+            'precautionary-fire-prevention'
+        ],
+
+        school: [
+            'perimeter-protection',
+            'ai-powered-surveillance',
+            'personnel-entrance-and-exit-management',
+            'vehicle-entrance-and-exit-management',
+            'control-center',
+            'efficient-meeting-room',
+            'advertising-optimization',
+            'office-integrated-management',
+            'fire-lane-parking-detection',
+            'precautionary-fire-prevention'
+        ]
+    };
+
+    function renderRelatedApplications(solution) {
+        const ids = relatedApplications[solution.id] || [];
+
+        const related = ids
+            .map(id => catalog?.applications?.find(
+                item => item.id === id
+            ))
+            .filter(Boolean);
+
+        if (!related.length) return;
+
+        const section = element('section', 'smb-related');
+
+        section.append(
+            element(
+                'h3',
+                'smb-detail-title',
+                'Related Application Resources'
+            ),
+            element(
+                'p',
+                'smb-related-note',
+                'Suggested applications for this scenario. These are related resources, not dedicated scenario documents.'
+            )
+        );
+
+        const cards = element('div', 'smb-list');
+
+        for (const item of related) {
+            const card = element('button', 'smb-card');
+            card.type = 'button';
+
+            const content = element(
+                'span',
+                'smb-card-content'
+            );
+
+            content.append(
+                element(
+                    'span',
+                    'smb-card-name',
+                    item.name
+                ),
+                element(
+                    'span',
+                    'smb-card-caption',
+                    'Explore application resources'
+                )
+            );
+
+            card.append(
+                element(
+                    'span',
+                    'smb-card-icon',
+                    icons[item.id] || '📁'
+                ),
+                content,
+                element('span', 'smb-arrow', '›')
+            );
+
+            card.addEventListener('click', () => {
+                openSolution(item, solution);
+            });
+
+            cards.append(card);
+        }
+
+        section.append(cards);
+        details.append(section);
+    }
+
+    function element(tag, cls, text) {
+        const el = document.createElement(tag);
+        if (cls) el.className = cls;
+        if (text !== undefined) el.textContent = text;
+        return el;
+    }
+
+    function safeLink(value, host) {
+        try {
+            const u = new URL(value);
+            if (
+                u.protocol === 'https:' &&
+                u.hostname === host &&
+                !u.username && !u.password && !u.port
+            ) return u.href;
+        } catch {}
+        return '';
+    }
+
+
+    /* V4.9 SMB customer activity tracking */
+
+    function trackSMBEvent(id, action, url = '') {
+        try {
+            const payload = { id, action };
+
+            if (action === 'download') {
+                payload.url = url;
+            }
+
+            fetch('/api/smb/event', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload),
+                keepalive: true,
+                cache: 'no-store'
+            }).catch(() => {});
+
+        } catch {}
+    }
+
+    async function getJSON(url) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 50000);
+
+        try {
+            const response = await fetch(url, {
+                signal: ctrl.signal,
+                cache: 'no-store'
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Unable to load resources.');
+            }
+
+            return data;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function showError(message, retry) {
+        notice.replaceChildren(
+            element('div', '', message)
+        );
+
+        const button = element('button', 'smb-retry', 'Try again');
+        button.type = 'button';
+        button.style.marginTop = '10px';
+        button.addEventListener('click', retry);
+        notice.append(button);
+    }
+
+
+    /* V4.9 SMB FRONTEND ROUTING */
+
+    function smbPath(id = '') {
+        return '/smb' +
+            (id ? '/' + encodeURIComponent(id) : '');
+    }
+
+    function setSMBPath(id = '', replace = false) {
+        const path = smbPath(id);
+
+        if (location.pathname === path && !location.search) {
+            return;
+        }
+
+        if (replace) {
+            history.replaceState({ smb: id }, '', path);
+        } else {
+            history.pushState({ smb: id }, '', path);
+        }
+    }
+
+    function routeSMB() {
+        const match = location.pathname.match(
+            /^\/smb(?:\/([a-z0-9-]{1,110}))?\/?$/
+        );
+
+        if (!match) {
+            requestId++;
+
+            if (/^\/auth\/?$/.test(location.pathname)) {
+                switchService('auth');
+
+            } else if (/^\/smb(?:\/|$)/.test(location.pathname)) {
+                switchService('smb');
+
+                list.hidden = true;
+                details.hidden = true;
+
+                notice.textContent =
+                    'Invalid solution link. Select SMB Solutions to continue.';
+
+            } else {
+                switchService('downloads');
+            }
+
+            return;
+        }
+
+        switchService('smb');
+
+        if (!catalog) return;
+
+        const id = match[1] || '';
+
+        if (!id) {
+            requestId++;
+            renderCatalog();
+            return;
+        }
+
+        const solution = [
+            ...catalog.applications,
+            ...catalog.scenarios
+        ].find(item => item.id === id);
+
+        if (!solution) {
+            requestId++;
+            renderCatalog();
+
+            notice.textContent =
+                'Solution not found. Please select an available solution.';
+
+            return;
+        }
+
+        selectCategory(solution.category, false);
+
+        openSolution(solution, null, false);
+    }
+
+    function createSMBShareButton(solution) {
+        const button = element(
+            'button',
+            'smb-share',
+            'Share this solution'
+        );
+
+        button.type = 'button';
+
+        button.addEventListener('click', async () => {
+            const url =
+                'https://dahuatech.pk' + smbPath(solution.id);
+
+            const title =
+                solution.name + ' | Dahua SMB Solutions';
+
+            try {
+                if (navigator.share) {
+                    await navigator.share({
+                        title,
+                        text: title,
+                        url
+                    });
+
+                    button.textContent = 'Shared';
+
+                } else if (navigator.clipboard) {
+                    await navigator.clipboard.writeText(url);
+
+                    button.textContent = 'Link copied';
+
+                } else {
+                    window.prompt('Copy solution link:', url);
+                    return;
+                }
+
+                setTimeout(() => {
+                    button.textContent = 'Share this solution';
+                }, 2000);
+
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    window.prompt('Copy solution link:', url);
+                }
+            }
+        });
+
+        return button;
+    }
+
+    /* END V4.9 SMB FRONTEND ROUTING */
+
+    function switchService(service) {
+        const isDownloads = service === 'downloads';
+        const isAuth = service === 'auth';
+        const isSMB = service === 'smb';
+
+        $('downloadHero').hidden = !isDownloads;
+        $('downloadMain').hidden = !isDownloads;
+        $('authMain').hidden = !isAuth;
+        $('smbMain').hidden = !isSMB;
+
+        for (const [button, active] of [
+            [downloads, isDownloads],
+            [auth, isAuth],
+            [smb, isSMB]
+        ]) {
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        }
+
+        if (isSMB && !catalog) loadCatalog();
+    }
+
+    function selectCategory(value, updatePath = true) {
+        if (updatePath) setSMBPath();
+        category = value;
+        requestId++;
+
+        for (const [button, active] of [
+            [$('smbApplications'), value === 'application'],
+            [$('smbScenarios'), value === 'scenario']
+        ]) {
+            button.classList.toggle('active', active);
+            button.setAttribute('aria-pressed', String(active));
+        }
+
+        if (catalog) renderCatalog();
+        else loadCatalog();
+    }
+
+    async function loadCatalog() {
+        if (catalogPending) return;
+
+        catalogPending = true;
+        notice.textContent = 'Loading Dahua SMB solutions...';
+
+        try {
+            catalog = await getJSON('/api/smb/catalog');
+
+            $('smbApplications').textContent =
+                'Solutions by Applications (' +
+                catalog.applications.length + ')';
+
+            $('smbScenarios').textContent =
+                'Solutions by Scenarios (' +
+                catalog.scenarios.length + ')';
+
+            if (/^\/smb(?:\/|$)/.test(location.pathname)) {
+                routeSMB();
+            }
+
+        } catch (err) {
+            catalog = null;
+            showError(
+                err.name === 'AbortError'
+                    ? 'Request timed out. Please try again.'
+                    : err.message,
+                loadCatalog
+            );
+        } finally {
+            catalogPending = false;
+        }
+    }
+
+    function renderCatalog() {
+        list.hidden = false;
+        details.hidden = true;
+        details.replaceChildren();
+        list.replaceChildren();
+
+        notice.textContent = catalog.stale
+            ? 'Showing saved solution catalog. Latest refresh is temporarily unavailable.'
+            : '';
+
+        const solutions = category === 'scenario'
+            ? catalog.scenarios
+            : catalog.applications;
+
+        if (!solutions.length) {
+            notice.textContent = 'No solutions available.';
+            return;
+        }
+
+        for (const solution of solutions) {
+            const card = element('button', 'smb-card');
+            card.type = 'button';
+
+            const content = element('span', 'smb-card-content');
+
+            content.append(
+                element('span', 'smb-card-name', solution.name),
+                element('span', 'smb-card-caption', 'Explore solution resources')
+            );
+
+            card.append(
+                element('span', 'smb-card-icon', icons[solution.id] || '📁'),
+                content,
+                element('span', 'smb-arrow', '›')
+            );
+
+            card.addEventListener('click', () => openSolution(solution));
+
+            list.append(card);
+        }
+    }
+
+    async function openSolution(solution, parent = null, updatePath = true) {
+        if (updatePath) setSMBPath(solution.id);
+        const current = ++requestId;
+
+        list.hidden = true;
+        details.hidden = false;
+        details.replaceChildren();
+
+        const back = element(
+            'button',
+            'smb-back',
+            parent ? '← ' + parent.name : '← All solutions'
+        );
+        back.type = 'button';
+
+        back.addEventListener('click', () => {
+            requestId++;
+
+            if (parent) {
+                openSolution(parent);
+            } else {
+                setSMBPath(); renderCatalog();
+            }
+        });
+
+        details.append(
+            back,
+            element('h2', 'smb-detail-title', solution.name)
+        );
+        details.append(createSMBShareButton(solution));
+
+        const source = safeLink(solution.url, 'www.dahuatech.com');
+
+        if (source) {
+            const link = element('a', 'smb-source', 'View official Dahua solution ↗');
+            link.href = source;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            details.append(link);
+        }
+
+        notice.textContent = 'Loading solution documents...';
+
+        try {
+            const data = await getJSON(
+                '/api/smb/solution?id=' + encodeURIComponent(solution.id)
+            );
+
+            if (current !== requestId) return;
+
+            trackSMBEvent(solution.id, 'view');
+
+            notice.textContent = data.stale
+                ? 'Showing previously saved documents. Latest refresh is temporarily unavailable.'
+                : '';
+
+            if (!data.total) {
+                details.append(
+                    element('p', '', 'No dedicated downloadable documents are currently published for this solution. Please explore the official solution page above.')
+                );
+                renderRelatedApplications(solution);
+                return;
+            }
+
+            details.append(
+                element('p', '', data.total + ' available documents')
+            );
+
+            for (const group of data.groups || []) {
+                const section = element('section', 'smb-group');
+
+                section.append(
+                    element(
+                        'h3',
+                        'smb-group-title',
+                        group.label + ' (' + group.files.length + ')'
+                    )
+                );
+
+                for (const file of group.files) {
+                    const url = safeLink(
+                        file.url,
+                        'materialfile.dahuasecurity.com'
+                    );
+
+                    if (!url) continue;
+
+                    const row = element('div', 'smb-file');
+                    const info = element('div', 'smb-file-info', file.name);
+
+                    if (file.date) {
+                        info.append(
+                            element('span', 'smb-file-date', file.date)
+                        );
+                    }
+
+                    const download = element('a', 'smb-download', 'Download');
+                    download.href = url;
+                    download.target = '_blank';
+                    download.rel = 'noopener noreferrer';
+                    download.setAttribute('aria-label', 'Download ' + file.name);
+
+                    download.addEventListener('click', () => {
+                        trackSMBEvent(
+                            solution.id,
+                            'download',
+                            file.url
+                        );
+                    });
+
+
+                    row.append(
+                        element('span', 'smb-format', file.format || 'FILE'),
+                        info,
+                        download
+                    );
+
+                    section.append(row);
+                }
+
+                details.append(section);
+            }
+
+        } catch (err) {
+            if (current !== requestId) return;
+
+            showError(
+                err.name === 'AbortError'
+                    ? 'Request timed out. Please try again.'
+                    : err.message,
+                () => openSolution(solution, parent)
+            );
+        }
+    }
+
+    downloads.addEventListener('click', () => {
+        requestId++;
+
+        if (/^\/(?:smb|auth)(?:\/|$)/.test(location.pathname)) {
+            history.pushState(null, '', '/');
+            switchService('downloads');
+            window.dispatchEvent(new PopStateEvent('popstate'));
+        } else {
+            switchService('downloads');
+        }
+    });
+    auth.addEventListener('click', () => {
+        requestId++;
+
+        if (location.pathname !== '/auth') {
+            history.pushState({ service: 'auth' }, '', '/auth');
+        }
+
+        switchService('auth');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+    smb.addEventListener('click', () => {
+        setSMBPath();
+        window.dispatchEvent(new PopStateEvent('popstate'));
+    });
+
+    window.addEventListener('popstate', routeSMB);
+
+    if (/^\/(?:smb|auth)(?:\/|$)/.test(location.pathname)) {
+        routeSMB();
+    }
+
+    $('smbApplications').addEventListener(
+        'click', () => selectCategory('application')
+    );
+
+    $('smbScenarios').addEventListener(
+        'click', () => selectCategory('scenario')
+    );
+})();
+</script>
+<style>
+#authResult[data-state="found"] {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    color: #166534;
+}
+#authResult[data-state="unsuccessful"] {
+    background: #fef2f2;
+    border: 1px solid #fca5a5;
+    color: #991b1b;
+}
+#authResult[data-state="error"],
+#authResult[data-state="unknown"] {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+}
+#authResult[data-state="loading"] {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1d4ed8;
+}
+.auth-result-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+.auth-result-model {
+    font-size: 24px;
+    font-weight: 800;
+    color: #101828;
+    overflow-wrap: anywhere;
+    margin: 8px 0 18px;
+}
+.auth-result-detail {
+    background: #fff;
+    border: 1px solid #e6e9ef;
+    border-radius: 10px;
+    padding: 14px;
+    margin: 12px 0;
+    color: #101828;
+}
+.auth-result-label {
+    font-size: 12px;
+    color: #667085;
+    margin-bottom: 6px;
+}
+.auth-result-value {
+    font-size: 18px;
+    font-weight: 700;
+}
+.auth-countdown {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0;
+}
+.auth-countdown-cell {
+    background: #fff;
+    border: 1px solid #e6e9ef;
+    border-radius: 10px;
+    padding: 12px 5px;
+    color: #101828;
+}
+.auth-countdown-number {
+    font-size: 24px;
+    font-weight: 800;
+}
+.auth-result-note {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+.auth-spinner {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border: 3px solid #bfdbfe;
+    border-top-color: #2563eb;
+    border-radius: 50%;
+    animation: authSpin .8s linear infinite;
+    margin-bottom: 10px;
+}
+@keyframes authSpin {
+    to { transform: rotate(360deg); }
+}
+#authSearch:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+@media (prefers-reduced-motion: reduce) {
+    .auth-spinner { animation: none; }
+}
+</style>
+
+<script>
+(function () {
+    const form = document.getElementById('authForm');
+    const input = document.getElementById('authSN');
+    const result = document.getElementById('authResult');
+    const button = document.getElementById('authSearch');
+
+    if (!form || !input || !result || !button) return;
+
+    let busy = false;
+
+    function add(parent, className, value) {
+        const el = document.createElement('div');
+        el.className = className;
+        el.textContent = String(value ?? '');
+        parent.appendChild(el);
+        return el;
+    }
+
+    function showState(state, title, message) {
+        result.replaceChildren();
+        result.dataset.state = state;
+        add(result, 'auth-result-title', title);
+
+        if (message) {
+            add(result, 'auth-result-note', message);
+        }
+    }
+
+    function detail(label, value) {
+        const box = add(result, 'auth-result-detail', '');
+        add(box, 'auth-result-label', label);
+        add(box, 'auth-result-value', value);
+    }
+
+    function showWarranty(raw) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})(?: \d{2}:\d{2}:\d{2})?$/.exec(raw || '');
+
+        if (!match) {
+            detail('Warranty expiration', raw || 'Not available');
+            return;
+        }
+
+        const y = Number(match[1]);
+        const m = Number(match[2]);
+        const d = Number(match[3]);
+        const expiry = new Date(Date.UTC(y, m - 1, d));
+
+        if (expiry.getUTCFullYear() !== y ||
+            expiry.getUTCMonth() !== m - 1 ||
+            expiry.getUTCDate() !== d) {
+            detail('Warranty expiration', raw);
+            return;
+        }
+
+        const parts = new Intl.DateTimeFormat('en-GB', {
+            timeZone: 'Asia/Karachi',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(new Date());
+
+        const part = name => Number(parts.find(p => p.type === name).value);
+
+        const today = new Date(Date.UTC(
+            part('year'), part('month') - 1, part('day')
+        ));
+
+        const days = Math.round((expiry - today) / 86400000);
+
+        const formatted = expiry.toLocaleDateString('en-GB', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'UTC'
+        });
+
+        detail('Warranty expiration date', formatted);
+
+        if (days < 0) {
+            detail('Warranty date status', 'Expired');
+            return;
+        }
+
+        if (days === 0) {
+            detail('Warranty date status', 'Expires today');
+            return;
+        }
+
+        detail('Warranty date status', 'Not expired');
+
+        function advanceMonths(date, count) {
+            const next = new Date(Date.UTC(
+                date.getUTCFullYear(),
+                date.getUTCMonth() + count,
+                1
+            ));
+            const last = new Date(Date.UTC(
+                next.getUTCFullYear(),
+                next.getUTCMonth() + 1,
+                0
+            )).getUTCDate();
+
+            next.setUTCDate(Math.min(date.getUTCDate(), last));
+            return next;
+        }
+
+        let months =
+            (expiry.getUTCFullYear() - today.getUTCFullYear()) * 12 +
+            expiry.getUTCMonth() - today.getUTCMonth();
+
+        if (advanceMonths(today, months) > expiry) months--;
+
+        const years = Math.floor(months / 12);
+        const remainingMonths = months % 12;
+        const remainingDays = Math.round(
+            (expiry - advanceMonths(today, months)) / 86400000
+        );
+
+        add(result, 'auth-result-label', 'Time until reported expiration');
+
+        const grid = add(result, 'auth-countdown', '');
+
+        [
+            [years, 'Years'],
+            [remainingMonths, 'Months'],
+            [remainingDays, 'Days']
+        ].forEach(([number, label]) => {
+            const cell = add(grid, 'auth-countdown-cell', '');
+            add(cell, 'auth-countdown-number', String(number).padStart(2, '0'));
+            add(cell, 'auth-result-label', label);
+        });
+    }
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+
+        if (busy) return;
+
+        const sn = input.value.trim();
+
+        if (!/^[A-Za-z0-9-]{1,64}$/.test(sn)) {
+            showState('error', 'Check serial number',
+                'Please enter a valid product serial number.');
+            input.focus();
+            return;
+        }
+
+        busy = true;
+        button.disabled = true;
+        input.disabled = true;
+        button.textContent = 'Checking...';
+        result.setAttribute('aria-busy', 'true');
+
+        showState('loading', 'Verifying product',
+            'Connecting to the official Dahua database...');
+
+        const spinner = document.createElement('div');
+        spinner.className = 'auth-spinner';
+        result.prepend(spinner);
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 25000);
+
+        try {
+            const response = await fetch('/api/authenticate', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({sn}),
+                cache: 'no-store',
+                signal: controller.signal
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.ok) {
+                showState('error', 'Verification unavailable',
+                    data.error || 'Please try again later or use the official portal.');
+                return;
+            }
+
+            if (data.result === 'found') {
+                showState('found', 'Product Record Found', '');
+
+                add(result, 'auth-result-label', 'Product model');
+                add(result, 'auth-result-model', data.model);
+
+                showWarranty(data.warranty);
+
+                add(result, 'auth-result-note', data.message);
+
+                add(result, 'auth-result-note',
+                    'Confirm that the returned model matches your physical product. Warranty service is subject to Dahua official policy.');
+
+            } else if (data.result === 'unsuccessful') {
+                showState('unsuccessful', 'Verification Unsuccessful',
+                    data.message || 'The serial number could not be verified.');
+
+                add(result, 'auth-result-note',
+                    'Double-check the serial number or contact your authorized Dahua distributor.');
+
+            } else {
+                showState('unknown', 'Verification Requires Review',
+                    data.message || 'Please verify through the official Dahua portal.');
+            }
+
+        } catch {
+            showState('error', 'Service Temporarily Unavailable',
+                'Unable to complete verification. Please try again later or use the official portal.');
+        } finally {
+            clearTimeout(timer);
+            busy = false;
+            button.disabled = false;
+            input.disabled = false;
+            button.textContent = 'Search';
+            result.setAttribute('aria-busy', 'false');
+        }
+    });
+
+    input.addEventListener('input', function () {
+        if (!busy) {
+            result.replaceChildren();
+            delete result.dataset.state;
+            result.textContent = 'Enter a serial number to verify your product.';
+        }
+    });
 })();
 </script>
 </body>
