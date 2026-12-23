@@ -2,7 +2,189 @@
 *{box-sizing:border-box}body{margin:0;font:14px 'Segoe UI',Arial,sans-serif;background:#f3f5f8;color:#182230}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;background:#e60012;color:white;font-weight:600}button.secondary{background:#edf0f5;color:#344054}button:disabled{opacity:.5;cursor:wait}input,select,textarea{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:8px;background:white;color:#182230}label{display:block;font-weight:600;margin:16px 0 6px}header{position:sticky;top:0;z-index:5;background:#111827;color:white;display:flex;align-items:center;gap:14px;padding:16px 24px;min-height:76px}header strong{font-size:17px}small,.muted{color:#667085}header small{color:#aab4c5;display:block;margin-top:4px}.logo{width:42px;height:42px;border-radius:9px;background:#e60012;display:grid;place-items:center;color:white;font-weight:800;font-size:23px;flex:none}.logo img{max-width:100%;max-height:100%;object-fit:contain}.grow{flex:1}aside{background:#1b2638;color:white;padding:24px 14px;position:sticky;top:76px;height:calc(100vh - 76px);width:230px;flex:none}aside button{display:block;width:100%;text-align:left;background:transparent;margin:5px 0;color:#d7dfeb}aside button.active{background:#e60012;color:white}aside a{display:block;color:#d7dfeb;padding:16px;text-decoration:none}.shell{display:flex}main{flex:1;min-width:0;padding:30px;max-width:1300px}h1{font-size:27px;margin:0 0 6px}h2{font-size:17px;margin:0 0 14px}.card{background:white;border:1px solid #e0e5ed;border-radius:14px;padding:22px;margin:20px 0;box-shadow:0 2px 5px #18223006}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.metric{background:white;border:1px solid #e0e5ed;border-radius:12px;padding:20px}.metric b{display:block;font-size:30px;margin-top:10px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.actions{margin-top:20px}.status{margin:12px 0;color:#067647;white-space:pre-wrap}.error{color:#b42318}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:12px 8px;border-bottom:1px solid #e6e9ef;overflow-wrap:anywhere}th{font-size:12px;color:#667085}td button{padding:7px 10px;margin:2px}a{color:#b80010}.preview{background:#111827;color:white;padding:20px;border-radius:10px;display:flex;align-items:center;gap:12px}.login{max-width:420px;margin:70px auto;padding:28px} [hidden]{display:none!important}.bar{height:7px;background:#edf0f5;border-radius:5px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#e60012}.listrow{padding:12px 0;border-bottom:1px solid #eee}dialog{border:1px solid #ddd;border-radius:14px;width:min(520px,94vw);padding:24px}dialog::backdrop{background:#11182788}@media(max-width:720px){header{padding:12px;min-height:68px}header strong{font-size:14px}.shell{display:block}aside{position:static;width:100%;height:auto;display:flex;overflow:auto;padding:8px;gap:5px}aside button{width:auto;white-space:nowrap}aside a{white-space:nowrap}main{padding:16px}.card{padding:16px}.login{margin:30px 12px}header button{padding:8px}}
 </style></head><body><header><div class="logo" id="headerLogo">D</div><div class="grow"><strong id="adminPortalName">Dahua Pakistan Care Portal</strong><small>Administration Center</small></div><button id="logout" class="secondary" hidden>Logout</button></header>
 <div id="login" class="card login"><h1>Admin access</h1><p class="muted">Enter your administrator key to manage portal settings.</p><form id="loginForm"><label for="key">Admin key</label><input id="key" type="password" required autocomplete="current-password"><div class="actions"><button>Sign in</button></div></form><div id="loginMsg" class="status error" role="status"></div></div>
-<div id="panel" class="shell" hidden><aside aria-label="Dashboard navigation"><button data-page="overview" class="active">Overview</button><button data-page="branding">Site Branding</button><button data-page="mappings">Product Mappings</button><button data-page="auth">Authentication</button><button data-page="smb">SMB Solutions</button><button data-page="health">System Health</button><a href="/" target="_blank" rel="noopener">View live portal</a></aside><main>
+<div id="panel" class="shell" hidden><aside aria-label="Dashboard navigation"><button data-page="overview" class="active">Overview</button><button data-page="branding">Site Branding</button><button data-page="mappings">Product Mappings</button><button data-page="auth">Authentication</button><button data-page="smb">SMB Solutions</button><button data-page="tutorials">Tutorial Videos</button><button data-page="health">System Health</button><a href="/" target="_blank" rel="noopener">View live portal</a></aside><main>
+
+<!-- V5.0 TUTORIAL ADMIN DASHBOARD -->
+
+<section id="tutorials" hidden>
+
+    <h1>Tutorial Video Center</h1>
+
+    <p class="muted">
+        Manage YouTube catalogs, training playlists
+        and customer engagement.
+    </p>
+
+    <div class="grid">
+
+        <div class="metric">
+            Channel uploads
+            <b id="ytAdminUploads">-</b>
+        </div>
+
+        <div class="metric">
+            Synced videos
+            <b id="ytAdminVideos">-</b>
+        </div>
+
+        <div class="metric">
+            Embeddable videos
+            <b id="ytAdminEmbeddable">-</b>
+        </div>
+
+        <div class="metric">
+            Public playlists
+            <b id="ytAdminPlaylists">-</b>
+        </div>
+
+        <div class="metric">
+            Portal visits
+            <b id="ytAdminVisits">-</b>
+        </div>
+
+        <div class="metric">
+            Search submissions
+            <b id="ytAdminSearches">-</b>
+        </div>
+
+        <div class="metric">
+            Video opens
+            <b id="ytAdminOpens">-</b>
+        </div>
+
+        <div class="metric">
+            Share actions
+            <b id="ytAdminShares">-</b>
+        </div>
+
+        <div class="metric">
+            YouTube clicks
+            <b id="ytAdminYouTube">-</b>
+        </div>
+
+        <div class="metric">
+            Dub Language clicks
+            <b id="ytAdminDub">-</b>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Catalog synchronization</h2>
+
+        <div class="listrow">
+            YouTube API:
+            <strong id="ytAdminConfigured">-</strong>
+        </div>
+
+        <div class="listrow">
+            Video cache:
+            <strong id="ytAdminVideoCache">-</strong>
+        </div>
+
+        <div class="listrow">
+            Playlist cache:
+            <strong id="ytAdminPlaylistCache">-</strong>
+        </div>
+
+        <div class="listrow">
+            Last video synchronization:
+            <strong id="ytAdminVideoUpdated">-</strong>
+        </div>
+
+        <div class="listrow">
+            Last playlist synchronization:
+            <strong id="ytAdminPlaylistUpdated">-</strong>
+        </div>
+
+        <div class="listrow">
+            Refresh interval:
+            <strong id="ytAdminInterval">-</strong>
+        </div>
+
+        <div class="listrow">
+            Video synchronization error:
+            <span id="ytAdminVideoError">-</span>
+        </div>
+
+        <div class="listrow">
+            Playlist synchronization error:
+            <span id="ytAdminPlaylistError">-</span>
+        </div>
+
+        <div class="row actions"
+             style="flex-wrap:wrap">
+
+            <button type="button"
+                    id="ytAdminSyncVideos">
+                Sync Videos
+            </button>
+
+            <button type="button"
+                    id="ytAdminSyncPlaylists">
+                Sync Playlists
+            </button>
+
+            <button type="button"
+                    class="secondary"
+                    id="ytAdminReload">
+                Refresh Dashboard
+            </button>
+
+        </div>
+
+        <div id="ytAdminMsg"
+             class="status"
+             role="status"></div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Trending searches - Last 48 hours</h2>
+
+        <p class="muted">
+            Popular recognized technical topics.
+        </p>
+
+        <div id="ytAdminTrending"></div>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Most opened tutorials</h2>
+            <div id="ytAdminTopOpened"></div>
+        </div>
+
+        <div class="card">
+            <h2>Most shared tutorials</h2>
+            <div id="ytAdminTopShared"></div>
+        </div>
+
+        <div class="card">
+            <h2>Most clicked on YouTube</h2>
+            <div id="ytAdminTopYouTube"></div>
+        </div>
+
+    </div>
+
+    <p class="muted">
+        Statistics represent portal activity,
+        not official YouTube views or unique visitors.
+    </p>
+
+    <p class="muted">
+        Analytics last updated:
+        <span id="ytAdminAnalyticsUpdated">-</span>
+    </p>
+
+</section>
+
+<!-- END V5.0 TUTORIAL ADMIN DASHBOARD -->
+
 <section id="overview"><h1>Overview</h1><p class="muted">Portal activity and usage statistics</p><div class="grid"><div class="metric">Recorded visits<b id="visits">-</b></div><div class="metric">Download clicks<b id="downloads">-</b></div><div class="metric">Country codes<b id="countries">-</b></div><div class="metric">Mapped fragments<b id="mapCount">-</b></div></div><div class="row actions"><button class="secondary" id="refreshStats">Refresh statistics</button></div><div id="statsMsg" class="status" role="status"></div><div class="grid"><div class="card"><h2>Country distribution</h2><div id="countryList"></div></div><div class="card"><h2>Top downloaded models</h2><div id="modelList"></div></div></div></section>
 <section id="branding" hidden>
 <h1>Site Branding</h1>
@@ -368,7 +550,7 @@
 <section id="health" hidden><h1>System Health</h1><div class="card"><h2>Production API status</h2><div id="healthRows"></div><button class="secondary" id="refreshHealth">Refresh health</button><div id="healthMsg" class="status" role="status"></div></div></section>
 </main></div><dialog id="editor"><form id="mapForm"><h2>Edit product mapping</h2><label for="fragment">Model fragment</label><input id="fragment" required maxlength="100"><label for="model">Product model</label><input id="model" required maxlength="120"><label for="domain">Domain</label><input id="domain" required maxlength="60" placeholder="transmission, display, software"><label for="url">Official product URL</label><input id="url" type="url" required><div class="row actions"><button>Apply change</button><button type="button" class="secondary" id="cancelMap">Cancel</button></div><div id="editorMsg" class="status error"></div></form></dialog>
 <script>
-'use strict';const $=id=>document.getElementById(id);let KEY='',maps=Object.create(null),editing=null,dirty=false;const hosts=['transmission.dahuasecurity.com','display.dahuasecurity.com','software.dahuasecurity.com'];function msg(id,t,error=false){$(id).textContent=t;$(id).classList.toggle('error',error)}async function api(path,body){const r=await fetch(path,{cache:'no-store',...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':KEY},body:JSON.stringify(body)})});if(!r.ok)throw Error(r.status===401?'Invalid admin key':`Request failed (${r.status})`);return r.json()}function logoAt(id,url){const el=$(id);el.textContent='D';if(!url)return;try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return;const img=document.createElement('img');img.alt='Portal logo';img.referrerPolicy='no-referrer';img.onload=()=>{el.replaceChildren(img)};img.src=u.href}catch{}}function page(name){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==name);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='health')health();if(name==='auth')loadAuthStats();if(name==='smb'){loadSMBAdmin();loadSMBAnalytics()}}
+'use strict';const $=id=>document.getElementById(id);let KEY='',maps=Object.create(null),editing=null,dirty=false;const hosts=['transmission.dahuasecurity.com','display.dahuasecurity.com','software.dahuasecurity.com'];function msg(id,t,error=false){$(id).textContent=t;$(id).classList.toggle('error',error)}async function api(path,body){const r=await fetch(path,{cache:'no-store',...(body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':KEY},body:JSON.stringify(body)})});if(!r.ok)throw Error(r.status===401?'Invalid admin key':`Request failed (${r.status})`);return r.json()}function logoAt(id,url){const el=$(id);el.textContent='D';if(!url)return;try{const u=new URL(url);if(u.protocol!=='https:'||u.username||u.password)return;const img=document.createElement('img');img.alt='Portal logo';img.referrerPolicy='no-referrer';img.onload=()=>{el.replaceChildren(img)};img.src=u.href}catch{}}function page(name){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==name);document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='health')health();if(name==='auth')loadAuthStats();if(name==='smb'){loadSMBAdmin();loadSMBAnalytics()};if(name==='tutorials'){loadYTAdmin()}else{ytAdminStopPolling()}}
 $('loginForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;KEY=$('key').value.trim();try{await api('/api/admin/verify',{});const c=await api('/api/site-config');applyBrandConfig(c);await loadMaps();$('key').value='';$('login').hidden=true;$('panel').hidden=false;$('logout').hidden=false;stats();}catch(e){KEY='';msg('loginMsg',e.message,true)}finally{b.disabled=false}};$('logout').onclick=()=>{if(dirty&&!confirm('Discard unsaved mapping changes?'))return;KEY='';location.reload()};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));$('logo').oninput=preview;$('subtitle').oninput=preview;
 function preview() {
     const name = $('portalName').value.trim()
@@ -829,6 +1011,473 @@ $('smbAdminFilter').oninput = renderSMBAdminRows;
 $('smbAdminCategory').onchange = renderSMBAdminRows;
 
 /* END V4.9 SMB ADMIN CONTROLLER */
+
+/* V5.0 TUTORIAL ADMIN CONTROLLER */
+
+let ytAdminBusy = false;
+let ytAdminPollTimer = null;
+let ytAdminPollCount = 0;
+
+function ytAdminSet(id, value) {
+    $(id).textContent = value ?? '-';
+}
+
+function ytAdminDate(value) {
+    if (!value) return 'Not synchronized';
+
+    const date = new Date(value);
+
+    if (!Number.isFinite(date.getTime())) {
+        return 'Unknown';
+    }
+
+    return date.toLocaleString('en-GB', {
+        timeZone: 'Asia/Karachi'
+    }) + ' PKT';
+}
+
+function ytAdminNumber(value) {
+    return Number.isFinite(value)
+        ? value.toLocaleString('en-US')
+        : '-';
+}
+
+function ytAdminButtons(
+    busy,
+    syncing = false,
+    configured = false,
+    videoReady = false
+) {
+    $('ytAdminReload').disabled = busy;
+
+    $('ytAdminSyncVideos').disabled =
+        busy || syncing || !configured;
+
+    $('ytAdminSyncPlaylists').disabled =
+        busy || syncing ||
+        !configured || !videoReady;
+}
+
+function ytAdminRenderStatus(data) {
+    const video = data.video || {};
+    const playlist = data.playlist || {};
+
+    ytAdminSet(
+        'ytAdminUploads',
+        ytAdminNumber(video.totalUploads)
+    );
+
+    ytAdminSet(
+        'ytAdminVideos',
+        ytAdminNumber(video.totalVideos)
+    );
+
+    ytAdminSet(
+        'ytAdminEmbeddable',
+        ytAdminNumber(video.embeddableVideos)
+    );
+
+    ytAdminSet(
+        'ytAdminPlaylists',
+        ytAdminNumber(playlist.totalPlaylists)
+    );
+
+    ytAdminSet(
+        'ytAdminConfigured',
+        video.configured
+            ? 'Configured'
+            : 'Not configured'
+    );
+
+    ytAdminSet(
+        'ytAdminVideoCache',
+        video.refreshing
+            ? 'Synchronizing...'
+            : video.cacheStatus
+    );
+
+    ytAdminSet(
+        'ytAdminPlaylistCache',
+        playlist.refreshing
+            ? 'Synchronizing...'
+            : playlist.cacheStatus
+    );
+
+    ytAdminSet(
+        'ytAdminVideoUpdated',
+        ytAdminDate(video.updatedAt)
+    );
+
+    ytAdminSet(
+        'ytAdminPlaylistUpdated',
+        ytAdminDate(playlist.updatedAt)
+    );
+
+    ytAdminSet(
+        'ytAdminInterval',
+        data.refreshIntervalHours
+            ? data.refreshIntervalHours +
+              ' hours while server is running'
+            : '-'
+    );
+
+    ytAdminSet(
+        'ytAdminVideoError',
+        video.lastError || 'None'
+    );
+
+    ytAdminSet(
+        'ytAdminPlaylistError',
+        playlist.lastError || 'None'
+    );
+
+    return {
+        syncing: Boolean(
+            video.refreshing ||
+            playlist.refreshing
+        ),
+        configured: Boolean(video.configured),
+        videoReady: Boolean(
+            video.updatedAt &&
+            video.totalVideos > 0
+        )
+    };
+}
+
+function ytAdminRenderRanking(
+    containerId, records, field
+) {
+    const container = $(containerId);
+
+    container.replaceChildren();
+
+    const rows = Array.isArray(records)
+        ? records.slice(0, 10)
+        : [];
+
+    if (!rows.length) {
+        const empty = document.createElement('p');
+        empty.className = 'muted';
+        empty.textContent = 'No activity recorded yet.';
+        container.append(empty);
+        return;
+    }
+
+    const maximum = Math.max(
+        1,
+        ...rows.map(row =>
+            Number(row[field]) || 0
+        )
+    );
+
+    rows.forEach((row, index) => {
+        const item = document.createElement('div');
+        item.className = 'listrow';
+
+        const label = document.createElement('div');
+
+        label.textContent =
+            (index + 1) + '. ' +
+            String(row.title || 'Tutorial');
+
+        label.style.overflowWrap = 'anywhere';
+
+        const count = document.createElement('small');
+
+        count.textContent = ytAdminNumber(
+            Number(row[field]) || 0
+        );
+
+        const bar = document.createElement('div');
+        bar.className = 'bar';
+
+        const fill = document.createElement('i');
+
+        fill.style.width = Math.min(
+            100,
+            Math.max(
+                0,
+                (Number(row[field]) || 0) /
+                maximum * 100
+            )
+        ) + '%';
+
+        bar.append(fill);
+
+        item.append(label, count, bar);
+
+        if (
+            typeof row.id === 'string' &&
+            /^[A-Za-z0-9_-]{11}$/.test(row.id)
+        ) {
+            const link = document.createElement('a');
+
+            link.href =
+                '/tutorials/' +
+                encodeURIComponent(row.id);
+
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = 'Open tutorial';
+
+            item.append(link);
+        }
+
+        container.append(item);
+    });
+}
+
+function ytAdminRenderTrending(records) {
+    const container = $('ytAdminTrending');
+
+    container.replaceChildren();
+
+    const rows = Array.isArray(records)
+        ? records.slice(0, 10)
+        : [];
+
+    if (!rows.length) {
+        container.textContent =
+            'Not enough recent searches yet.';
+        return;
+    }
+
+    rows.forEach((row, index) => {
+        const item = document.createElement('div');
+
+        item.className = 'listrow';
+
+        item.textContent =
+            (index + 1) + '. ' +
+            String(row.topic || '');
+
+        if (Number.isFinite(row.count)) {
+            item.textContent +=
+                ' - ' + ytAdminNumber(row.count) +
+                ' searches';
+        }
+
+        container.append(item);
+    });
+}
+
+function ytAdminRenderAnalytics(data) {
+    const fields = {
+        ytAdminVisits: 'totalVisits',
+        ytAdminSearches: 'totalSearches',
+        ytAdminOpens: 'totalOpens',
+        ytAdminShares: 'totalShares',
+        ytAdminYouTube: 'totalYouTubeClicks',
+        ytAdminDub: 'totalDubClicks'
+    };
+
+    for (const [id, key] of Object.entries(fields)) {
+        ytAdminSet(
+            id,
+            ytAdminNumber(data[key])
+        );
+    }
+
+    ytAdminSet(
+        'ytAdminAnalyticsUpdated',
+        data.updatedAt
+            ? ytAdminDate(data.updatedAt)
+            : 'No activity recorded'
+    );
+
+    ytAdminRenderTrending(data.trendingTopics);
+
+    ytAdminRenderRanking(
+        'ytAdminTopOpened',
+        data.topOpened,
+        'opens'
+    );
+
+    ytAdminRenderRanking(
+        'ytAdminTopShared',
+        data.topShared,
+        'shares'
+    );
+
+    ytAdminRenderRanking(
+        'ytAdminTopYouTube',
+        data.topYouTubeClicks,
+        'youtube'
+    );
+}
+
+function ytAdminStopPolling() {
+    if (ytAdminPollTimer !== null) {
+        clearTimeout(ytAdminPollTimer);
+        ytAdminPollTimer = null;
+    }
+}
+
+function ytAdminSchedulePoll() {
+    ytAdminStopPolling();
+
+    if (
+        $('tutorials').hidden ||
+        !KEY ||
+        ytAdminPollCount >= 30
+    ) {
+        return;
+    }
+
+    ytAdminPollTimer = setTimeout(() => {
+        ytAdminPollTimer = null;
+
+        if (!$('tutorials').hidden && KEY) {
+            ytAdminPollCount++;
+            void loadYTAdmin(true);
+        }
+    }, 15000);
+}
+
+async function loadYTAdmin(poll = false) {
+    if (
+        ytAdminBusy ||
+        !KEY ||
+        $('tutorials').hidden
+    ) {
+        return;
+    }
+
+    ytAdminStopPolling();
+
+    if (!poll) ytAdminPollCount = 0;
+
+    ytAdminBusy = true;
+    ytAdminButtons(true);
+
+    let state = {
+        syncing: false,
+        configured: false,
+        videoReady: false
+    };
+
+    try {
+        msg(
+            'ytAdminMsg',
+            'Loading tutorial dashboard...'
+        );
+
+        const overview = await smbAdminRequest(
+            '/api/admin/tutorials-overview'
+        );
+
+        state = ytAdminRenderStatus(overview);
+
+        const analytics = await smbAdminRequest(
+            '/api/admin/tutorials-analytics'
+        );
+
+        ytAdminRenderAnalytics(analytics);
+
+        msg(
+            'ytAdminMsg',
+            state.syncing
+                ? 'Synchronization in progress.'
+                : 'Dashboard updated.'
+        );
+
+    } catch (error) {
+        msg(
+            'ytAdminMsg',
+            error.name === 'AbortError'
+                ? 'Dashboard request timed out.'
+                : error.message,
+            true
+        );
+
+    } finally {
+        ytAdminBusy = false;
+
+        ytAdminButtons(
+            false,
+            state.syncing,
+            state.configured,
+            state.videoReady
+        );
+
+        if (state.syncing) {
+            if (ytAdminPollCount >= 30) {
+                msg(
+                    'ytAdminMsg',
+                    'Synchronization is still running. ' +
+                    'Use Refresh Dashboard to check again.'
+                );
+            } else {
+                ytAdminSchedulePoll();
+            }
+        }
+    }
+}
+
+async function ytAdminSync(kind) {
+    if (
+        ytAdminBusy ||
+        !KEY ||
+        !['videos', 'playlists'].includes(kind)
+    ) {
+        return;
+    }
+
+    if (!confirm(
+        'Start manual synchronization of ' +
+        kind + '?'
+    )) {
+        return;
+    }
+
+    ytAdminStopPolling();
+
+    ytAdminBusy = true;
+    ytAdminButtons(true);
+
+    try {
+        const endpoint = kind === 'videos'
+            ? '/api/admin/tutorials-refresh'
+            : '/api/admin/tutorials-playlists-refresh';
+
+        await smbAdminRequest(endpoint, {});
+
+        msg(
+            'ytAdminMsg',
+            'Synchronization request accepted.'
+        );
+
+    } catch (error) {
+        msg(
+            'ytAdminMsg',
+            error.message,
+            true
+        );
+
+        ytAdminBusy = false;
+
+        // Keep the error visible until manual refresh.
+        $('ytAdminReload').disabled = false;
+
+        return;
+    }
+
+    ytAdminBusy = false;
+
+    await loadYTAdmin();
+}
+
+$('ytAdminReload').onclick =
+    () => loadYTAdmin();
+
+$('ytAdminSyncVideos').onclick =
+    () => ytAdminSync('videos');
+
+$('ytAdminSyncPlaylists').onclick =
+    () => ytAdminSync('playlists');
+
+/* END V5.0 TUTORIAL ADMIN CONTROLLER */
+
 
 /* V4.9 SMB ANALYTICS CONTROLLER */
 
